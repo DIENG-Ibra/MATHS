@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><base href="/correction/"><title>Correction de copies PDF</title>
+<meta name="claude:search" content="Éditeur et annotateur de PDF pour professeur. On ouvre la copie PDF ou photo d'un élève, on écrit au stylo rouge, on modifie ou supprime le texte existant, on insère ses extraits de cours enregistrés et ses formules LaTeX, on compte les points, puis on télécharge le PDF corrigé. Feuilles blanches sur fond jaune chemise cartonnée, outils en haut, bibliothèque de cours à droite.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#f2cd74"><meta name="robots" content="noindex">
+<style>@font-face{font-family:Figtree;font-weight:400;src:url(lib/figtree-latin-400-normal.woff2)}@font-face{font-family:Figtree;font-weight:600;src:url(lib/figtree-latin-600-normal.woff2)}@font-face{font-family:Figtree;font-weight:700;src:url(lib/figtree-latin-700-normal.woff2)}@font-face{font-family:'Patrick Hand';src:url(lib/patrick-hand-latin-400-normal.woff2)}</style>
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#f2cd74,#2b2416);--bar:light-dark(#fff,#1b1a1f);--ink:light-dark(#1c2340,#f1eee6);--soft:light-dark(#5b6079,#b4afa3);--line:light-dark(#dcdde6,#3d3a42);--hover:light-dark(#eef0f8,#2c2a33);--red:light-dark(#cf1f2b,#ff6a70);--blue:light-dark(#2742b0,#9db0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bar);border-radius:8px;min-height:40px;padding:6px 12px}
+button:hover{background:var(--hover)}button:disabled{opacity:.4;cursor:default}
+.main{background:light-dark(#cf1f2b,#cf1f2b);border-color:transparent;color:#fff;font-weight:700}.main:hover{background:#ac1520}
+:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+input,select,textarea{background:var(--bar);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header,#tools{background:var(--bar);display:flex;align-items:center;gap:8px;padding:8px 16px;flex:none}
+header h1{font-size:20px;margin:0;white-space:nowrap;line-height:1.1}
+#nom{flex:1;max-width:340px;border-color:transparent;font-weight:600}#nom:hover,#nom:focus{border-color:var(--line)}
+.sp{flex:1}
+#tools{padding-top:0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:6px}
+#tools button{padding:4px 10px;min-height:40px;display:inline-flex;align-items:center;gap:6px;border-color:transparent;font-size:15px}
+#tools button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#tools button[aria-pressed=true]{background:var(--ink);color:var(--bar)}
+#cols{display:flex}#cols button{padding:0 6px}#cols i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid var(--bar)}
+#tools #cols button[aria-pressed=true]{background:none}#cols [aria-pressed=true] i{outline:3px solid var(--ink)}
+.sep{width:1px;height:26px;background:var(--line)}
+@media(max-width:1420px){#t-sel .t,#t-pen .t{display:none}}
+@media(max-width:980px){#tools .t{display:none}header h1{display:none}}
+@media(max-width:600px){header,#tools{padding-inline:8px;gap:3px}#tools button{padding:4px 8px}header button{padding:6px 9px;font-size:15px}.sep{display:none}}
+</style>
+<header><h1>Correction de copies</h1><input id="nom" aria-label="Nom du fichier corrigé" value="Copie d'exemple"><span class="sp"></span>
+<button id="inst" hidden>Installer l'app</button><button id="open">Ouvrir une copie</button><button id="lib-t" aria-expanded="true">Mes cours</button><button id="save" class="main">Télécharger</button></header>
+<div id="tools" role="toolbar" aria-label="Outils"><span id="tl" style="display:contents"></span><span class="sep"></span><span id="cols"></span>
+<select id="sw" aria-label="Épaisseur du trait"><option value="1">Fin</option><option value="1.8" selected>Moyen</option><option value="3.5">Épais</option></select><span class="sep"></span>
+<button id="undo" aria-label="Annuler" title="Annuler (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Rétablir" title="Rétablir"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button id="zo" aria-label="Dézoomer">−</button><button id="zf" title="Ajuster à la largeur">100 %</button><button id="zi" aria-label="Zoomer">+</button></div>
+<style>
+#work{flex:1;display:flex;min-height:0;position:relative}
+#desk{flex:1;overflow:auto;padding:14px 20px 80px;position:relative}
+.pg{width:max-content;margin:0 auto 26px}
+.ph{display:flex;align-items:center;gap:2px;font-size:14px;padding-bottom:4px;flex-wrap:wrap;color:light-dark(#3d2f08,#e6d9b5)}
+.ph b{margin-right:auto;padding-right:12px}.ph button{min-height:32px;padding:2px 9px;background:none;border:0;font-size:14px;color:inherit}.ph button:hover{background:light-dark(#e3b850,#463b22)}
+.sheet{position:relative;background:#fff;box-shadow:0 2px 0 #0002,0 10px 26px #3d2c0030}
+.sheet canvas{position:absolute;left:0;top:0;display:block}
+.sheet>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.draw .sheet>svg{touch-action:none;cursor:crosshair}
+.ed .an:not(.mv){pointer-events:none}#desk:focus-visible{outline:0}.an.mv{cursor:move;touch-action:none}.sel-m .an{cursor:move;touch-action:none}.gom .an{cursor:pointer}
+.seg{fill:#2742b018;stroke:#2742b0;stroke-width:.6;stroke-dasharray:2 2;cursor:text}.seg:hover{fill:#2742b044}
+.ctx{position:absolute;display:flex;gap:2px;background:#1c2340;border-radius:8px;padding:3px;transform:translateY(-100%);z-index:3}
+.ctx button{background:none;border:0;color:#fff;min-height:34px;padding:2px 9px;font-size:14px;white-space:nowrap}.ctx button:hover{background:#ffffff2b}
+#tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#1c2340;color:#fff;padding:10px 16px;border-radius:10px;max-width:min(92%,560px);width:max-content;z-index:8;font-size:15px}
+</style>
+<div id="work"><div id="desk" tabindex="-1"><p id="load">Préparation de l'éditeur…</p></div>
+<style>
+aside{width:310px;flex:none;background:var(--bar);border-left:1px solid var(--line);overflow:auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:10px}
+aside h2{font-size:18px;margin:0;line-height:1.2}aside p{margin:0;font-size:14px;color:var(--soft)}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}
+#add-f,#add-t{font-size:15px;padding:6px;white-space:nowrap}
+#chips{display:flex;flex-wrap:wrap;gap:6px}#chips button{font:19px/1 'Patrick Hand',cursive;color:var(--red);padding:4px 10px;min-height:38px}
+#chips button.on,.it.on{outline:3px solid var(--blue)}
+.cat{font-weight:700;font-size:14px;margin-top:6px}
+.it{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.it>button:first-child{display:block;width:100%;border:0;border-radius:0;text-align:left;padding:8px 10px}
+.it img{display:block;max-width:100%;max-height:96px;margin:6px 0 0;background:#fff;border-radius:3px}
+.it small{color:var(--soft);font-size:13px;display:block;overflow-wrap:anywhere}
+.ia{display:flex;border-top:1px solid var(--line)}.ia button{flex:1;border:0;border-radius:0;min-height:34px;font-size:13px;padding:2px;color:var(--soft)}
+#tot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}#tot strong{font-size:26px;color:var(--red);line-height:1}#tot input{width:64px}#tot button{margin-left:auto}
+@media(max-width:820px){aside{position:absolute;right:0;top:0;bottom:0;width:min(310px,88%);box-shadow:-10px 0 30px #0004;z-index:6}}
+dialog{border:0;border-radius:14px;background:var(--bar);color:var(--ink);padding:20px;width:min(640px,94vw);max-height:92vh;box-shadow:0 20px 60px #0007}dialog::backdrop{background:#1c234088}
+dialog h2{margin:0 0 12px;font-size:21px}dialog textarea,dialog label input:not([type=checkbox]){width:100%}dialog label{display:block;font-size:14px;margin-bottom:10px}
+dialog .row label{flex:1 1 110px}dialog .ck{display:flex;gap:8px;align-items:center;min-height:40px}dialog footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+#pv{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:64px;overflow:auto;max-height:220px}#pv img{display:block}
+#d-crop{width:min(900px,96vw)}#cw{overflow:auto;max-height:56vh;background:var(--desk);padding:10px;border-radius:8px}#cb{position:relative;width:max-content;margin:auto;touch-action:none;cursor:crosshair}#cb canvas{display:block;max-width:none}#cr{position:absolute;border:2px solid #cf1f2b;background:#cf1f2b1a;pointer-events:none}
+.mut{font-size:14px;color:var(--soft);margin:4px 0}
+</style>
+<aside id="lib" aria-label="Annotations et cours">
+<h2>Annotations rapides</h2><div id="chips"></div>
+<div id="tot"><span>Total</span><strong id="ptv">0</strong><span>/</span><input id="max" type="number" min="1" value="20" aria-label="Note sur"><button id="note">Inscrire</button></div>
+<h2 style="margin-top:10px">Mes parties de cours</h2>
+<p id="lib-s">Choisissez un extrait, puis cliquez sur la copie.</p>
+<div class="row"><button id="add-f">Depuis un PDF</button><button id="add-t">Écrire un texte</button></div>
+<input id="q" type="search" placeholder="Chercher un cours" aria-label="Chercher un cours"><div id="items"></div></aside>
+<div id="tip" role="status" hidden></div></div>
+<input id="f-open" type="file" accept="application/pdf,image/*" multiple hidden><input id="f-lib" type="file" accept="application/pdf,image/*" hidden>
+
+<dialog id="d-text"><form method="dialog"><h2 id="dt-h">Texte</h2>
+<div id="dt-meta" class="row"><label>Titre<input id="dt-nom"></label><label>Chapitre<input id="dt-cat" list="cats"></label></div>
+<label id="dt-l">Texte, formules LaTeX entre $…$<textarea id="dt-v" rows="4"></textarea></label>
+<div class="row"><label>Taille<input id="dt-s" type="number" min="4" max="90" step="0.5"></label><label>Police<br><select id="dt-f"><option value="main">Manuscrite</option><option value="sans">Sans empattement</option><option value="serif">Avec empattement</option><option value="mono">Chasse fixe</option></select></label><label>Couleur<br><input id="dt-c" type="color" style="padding:3px"></label><label id="dt-al">Position<br><select id="dt-a"><option value="left">Même début</option><option value="center">Même centre</option></select></label><label id="dt-wl">Largeur max.<input id="dt-w" type="number" min="40" step="10"></label></div>
+<div class="row"><label class="ck"><input id="dt-b" type="checkbox">Gras</label><label class="ck" id="dt-xl"><input id="dt-x" type="checkbox">Encadré sur fond blanc</label></div>
+<div id="pv" aria-label="Aperçu"></div>
+<footer><button value="no" formnovalidate>Annuler</button><button id="dt-del" type="button">Supprimer ce texte</button><button id="dt-ok" type="button" class="main">Valider</button></footer></form></dialog>
+<datalist id="cats"></datalist>
+<dialog id="d-crop"><h2>Découper un extrait de cours</h2><p class="mut">Tracez un cadre autour de la partie à garder. Vous pouvez enregistrer plusieurs extraits à la suite.</p>
+<div id="cw"><div id="cb"><canvas id="cc"></canvas><div id="cr" hidden></div></div></div>
+<div class="row" style="margin-top:10px"><button id="c-p">Page précédente</button><span id="c-n" style="align-self:center;text-align:center"></span><button id="c-s">Page suivante</button></div>
+<div class="row" style="margin-top:10px"><label>Titre<input id="c-nom"></label><label>Chapitre<input id="c-cat" list="cats"></label></div><p class="mut" id="c-m" role="status"></p>
+<footer><button id="c-x">Fermer</button><button id="c-all">Garder le PDF entier</button><button id="c-ok" class="main">Enregistrer l'extrait</button></footer></dialog>
+<dialog id="d-ask" style="width:min(440px,94vw)"><form method="dialog"><p id="ask-m" style="margin:0"></p><footer><button value="no">Annuler</button><button value="yes" class="main" id="ask-y">Continuer</button></footer></form></dialog>
+
+<script>window.MathJax={svg:{fontCache:'none'},tex:{macros:{vv:['\\overrightarrow{#1}',1],R:'\\mathbb{R}',N:'\\mathbb{N}',e:'\\text{e}'}},options:{enableMenu:false},startup:{typeset:false}}</script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/tex-svg.js" async></script>
+<script src="app.js"></script>
+</body></html>
