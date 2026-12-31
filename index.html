@@ -403,6 +403,43 @@
     .doc-row.absent .doc-row-title:hover { color: inherit; text-decoration: none; }
     .doc-row-desc { font-size: 0.86rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+
+    /* ---- Page de classe : bandeau, frise du programme, séquences, pastilles de type ---- */
+    .classe-band { max-width: calc(900px + 3rem); margin: 0 auto; width: 100%; padding: 1.4rem 1.5rem 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; position: relative; z-index: 1; }
+    .classe-band + .cat-tabs { padding-top: 1rem; }
+    .band-niv { background: var(--cc); color: var(--on-cc); font-weight: 600; font-size: 0.9rem; padding: 0.25rem 0.9rem; border-radius: 99px; }
+    .band-last { margin-left: auto; min-width: 0; max-width: 100%; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; background: var(--panel); color: var(--cc); border: 1.5px solid var(--cc); border-radius: 99px; padding: 0.3rem 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .band-last:hover { background: var(--cc); color: var(--on-cc); }
+    .frise { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.9rem 1.2rem 0.55rem; scrollbar-width: thin; border-bottom: 1px dotted var(--soft); }
+    .frise button { flex: 0 0 auto; min-width: 2.7rem; height: 2.2rem; padding: 0 0.6rem; border-radius: 99px; border: 1.5px solid var(--cc); background: var(--panel); color: var(--cc); font-family: var(--serif); font-size: 0.98rem; font-weight: 600; cursor: pointer; }
+    .frise button:hover { background: var(--cc); color: var(--on-cc); }
+    .frise button.off { border-style: dashed; opacity: 0.5; }
+    .seq { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1.2rem; min-height: 64px; border-bottom: 1px dotted var(--soft); scroll-margin-top: 1rem; }
+    .seq:last-child { border-bottom: none; }
+    .seq.flash { animation: flashseq 1.4s ease-out; }
+    @keyframes flashseq { 0%, 40% { background: var(--tint); } 100% { background: transparent; } }
+    .seq-n { flex: 0 0 3rem; font-family: var(--serif); font-size: 1.7rem; font-weight: 600; color: var(--cc); line-height: 1; }
+    .seq-t { flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 500; line-height: 1.25; }
+    .seq-chips { display: grid; grid-template-columns: repeat(3, 6.3rem); gap: 0.4rem; justify-items: stretch; }
+    .seq-chips .chip { text-align: center; padding-left: 0.3rem; padding-right: 0.3rem; }
+    .chip { font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; border-radius: 99px; padding: 0.25rem 0.85rem; border: 1.5px solid var(--cc); background: var(--cc); color: var(--on-cc); }
+    .chip.exo { background: var(--panel); color: var(--cc); }
+    .chip.cor { background: var(--tint); color: var(--ink); border-color: var(--soft); }
+    .chip:hover:not(.off) { box-shadow: 2px 2px 0 var(--cc); }
+    .chip.off { cursor: default; background: none; color: var(--soft); border: 1.5px dashed var(--soft); opacity: 0.55; }
+    .doc-row-tp { flex: 0 0 4.6rem; text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--cc); border: 1.5px solid var(--cc); border-radius: 99px; padding: 0.12rem 0.4rem; }
+    .doc-row-num.seqn { width: 2.4rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--cc); }
+    .doc-row-cor { flex-shrink: 0; margin-left: auto; }
+    @media (max-width: 600px) {
+      .classe-band { padding: 1.1rem 1rem 0; }
+      .band-last { margin-left: 0; flex: 1 1 100%; text-align: left; }
+      .seq { flex-wrap: wrap; padding: 0.8rem 0.9rem; }
+      .seq-n { flex-basis: 2.6rem; font-size: 1.5rem; }
+      .seq-t { flex: 1 1 0; }
+      .seq-chips { flex-basis: 100%; grid-template-columns: repeat(3, auto); justify-content: start; padding-left: 3.6rem; }
+      .frise { padding: 0.8rem 0.9rem 0.5rem; }
+      .doc-row-tp { flex-basis: auto; }
+    }
     .empty { text-align: center; padding: 2.8rem 1.5rem; color: var(--soft); }
     .empty p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; max-width: 34ch; margin: 0 auto; }
 
@@ -653,7 +690,10 @@
 
   <div id="annoncesBar" style="display:none;"></div>
 
+  <div class="classe-band" id="classeBand" style="display:none;"></div>
+
   <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab" data-cat="Séquences" style="display:none;">Séquences</button>
     <button class="cat-tab active" data-cat="Cours">Cours</button>
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
     <button class="cat-tab" data-cat="Évaluation">Évaluations</button>
@@ -678,6 +718,7 @@
           <h2 class="docs-title" id="docsTitle">Documents</h2>
           <span class="doc-count" id="docCount">0</span>
         </div>
+        <div class="frise" id="frise" style="display:none;"></div>
         <div id="docsList"></div>
       </div>
     </div>
@@ -741,6 +782,9 @@ function entrerClasse(classe) {
   const sansAnnales = SANS_ANNALES.includes(classe);
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
+  const avecSeq = aDesSequences(DOCS_DROPBOX[classe] || []);
+  if (avecSeq) { if (!['Exercices', 'Évaluation', 'Annales', 'Autres', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
+  else if (catActive === 'Séquences') catActive = 'Cours';
   localStorage.setItem('dieng_classe', classe);
   $('searchInput').value = '';
   $('screen-classe').style.display = 'none';
@@ -750,7 +794,10 @@ function entrerClasse(classe) {
   document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === catActive));
   const tabAnnales = document.querySelector('.cat-tab[data-cat="Annales"]');
   if (tabAnnales) tabAnnales.style.display = sansAnnales ? 'none' : '';
+  const tabSeq = document.querySelector('.cat-tab[data-cat="Séquences"]');
+  if (tabSeq) tabSeq.style.display = avecSeq ? '' : 'none';
   marquerOnglets();
+  renderBand(classe);
   updateWimsBtn(classe);
   renderAnnonces(classe);
   showTab('docs');
@@ -941,12 +988,82 @@ async function getDocsForClasse(classe) {
 // ============================================================
 //  RENDU DES DOCUMENTS
 // ============================================================
+
+// ============================================================
+//  SÉQUENCES, CORRIGÉS ET BANDEAU DE CLASSE
+// ============================================================
+const NIVEAUX = { 'cl-t': 'Terminale', 'cl-p': 'Première', 'cl-s': 'Seconde' };
+const TYPES = { 'Cours': 'Cours', 'Exercices': 'Exercices', 'Évaluation': 'DST', 'Annales': 'Annale', 'Autres': 'Autre' };
+const RE_SEQ = /^S(\d+)\s*[-–—]\s*(.+)$/;
+function fichierDe(d) { try { return decodeURIComponent(String(d.downloadUrl || '').split('?')[0].split('/').pop()); } catch (e) { return ''; } }
+function estCorrige(d) { return /corrig/i.test(fichierDe(d) + ' ' + d.title); }
+function nomBase(d) { return fichierDe(d).replace(/\.[a-z0-9]+$/i, '').replace(/[-_ ]*corrig[ée]e?s?/i, '').toLowerCase(); }
+function seqDe(d) { const m = RE_SEQ.exec(d.title || ''); return m ? { n: +m[1], nom: m[2].replace(/^Fiche d['’]exercices\s+/i, '') } : null; }
+function aDesSequences(docs) { return docs.filter(d => d.catBase === 'Cours' && !estCorrige(d) && seqDe(d)).length >= 3; }
+function corriges(docs) {            // associe chaque sujet à son corrigé (même nom de fichier)
+  const sujets = {}, assoc = {}, pris = new Set();
+  docs.filter(d => !estCorrige(d)).forEach(d => { sujets[d.catBase + '|' + nomBase(d)] = d; });
+  docs.filter(estCorrige).forEach(c => {
+    const s = sujets[c.catBase + '|' + nomBase(c)];
+    if (s) { (assoc[s.id] = assoc[s.id] || []).push(c); pris.add(c.id); }
+  });
+  return { assoc, pris };
+}
+function listeSequences(docs) {
+  const { assoc } = corriges(docs), map = new Map();
+  docs.forEach(d => {
+    const q = seqDe(d); if (!q) return;
+    const e = map.get(q.n) || (map.set(q.n, { n: q.n, nom: '', cours: null, exo: null, cor: [] }), map.get(q.n));
+    if (estCorrige(d)) { if (!assoc || !Object.values(assoc).flat().includes(d)) e.cor.push(d); return; }
+    if (d.catBase === 'Cours') { e.cours = d; e.nom = q.nom; }
+    else if (d.catBase === 'Exercices') { e.exo = d; if (!e.nom) e.nom = q.nom; }
+  });
+  map.forEach(e => { [e.cours, e.exo].forEach(x => { if (x && assoc[x.id]) e.cor.push(...assoc[x.id]); }); });
+  return [...map.values()].sort((a, b) => a.n - b.n);
+}
+function renderBand(classe) {
+  const band = $('classeBand'), docs = DOCS_DROPBOX[classe] || [];
+  const niv = NIVEAUX[COULEURS[classe]] || '';
+  const seqs = aDesSequences(docs) ? listeSequences(docs).filter(e => e.cours && !ABSENTS.has(e.cours.downloadUrl)) : [];
+  const der = seqs[seqs.length - 1];
+  if (!niv && !der) { band.style.display = 'none'; return; }
+  band.style.display = 'flex';
+  band.innerHTML = (niv ? `<span class="band-niv">${esc(niv)}</span>` : '') +
+    (der ? `<button type="button" class="band-last" data-id="${esc(der.cours.id)}" onclick="dlDoc(this.dataset.id)">Dernière séquence : S${der.n} · ${esc(der.nom)}</button>` : '');
+}
+function aller(n) {
+  const el = document.getElementById('seq-' + n); if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function renderSeq(allDocs, q) {
+  let seqs = listeSequences(allDocs);
+  if (q) seqs = seqs.filter(e => (e.nom + ' s' + e.n).toLowerCase().includes(q));
+  $('docsTitle').textContent = 'Programme';
+  $('docCount').textContent = `${seqs.length} séquence${seqs.length > 1 ? 's' : ''}`;
+  const fr = $('frise');
+  fr.style.display = seqs.length ? 'flex' : 'none';
+  fr.innerHTML = seqs.map(e => `<button type="button" class="${e.cours && !ABSENTS.has(e.cours.downloadUrl) ? '' : 'off'}" title="${esc(e.nom)}" onclick="aller(${e.n})">S${e.n}</button>`).join('');
+  const chip = (d, cls, lib) => !d ? `<span class="chip off ${cls}">${lib}</span>`
+    : ABSENTS.has(d.downloadUrl) ? `<span class="chip off ${cls}" title="Bientôt disponible">${lib}</span>`
+    : `<button type="button" class="chip ${cls}" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${lib}</button>`;
+  $('docsList').innerHTML = seqs.length ? seqs.map(e => `
+    <div class="seq" id="seq-${e.n}">
+      <span class="seq-n">S${e.n}</span>
+      <span class="seq-t">${esc(e.nom)}</span>
+      <span class="seq-chips">${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
+    </div>`).join('') : `<div class="empty"><p>Aucune séquence ne correspond à cette recherche.</p></div>`;
+  verifierDocs(allDocs);
+}
+
 async function renderDocs() {
   if (!classeActive) return;
   const q = ($('searchInput').value || '').toLowerCase();
   const list = $('docsList');
 
   const allDocs = await getDocsForClasse(classeActive);
+  $('frise').style.display = 'none';
+  if (catActive === 'Séquences') { renderSeq(allDocs, q); return; }
 
   const filtered = allDocs.filter(d => {
     if (catActive !== 'all' && d.catBase !== catActive) return false;
@@ -971,18 +1088,23 @@ async function renderDocs() {
     return a.title.localeCompare(b.title, 'fr', { numeric: true });
   });
 
-  list.innerHTML = sorted.map((d, i) => {
+  const { assoc, pris } = corriges(allDocs);
+  const aff = sorted.filter(d => !pris.has(d.id));
+  list.innerHTML = aff.map((d, i) => {
     const absent = ABSENTS.has(d.downloadUrl);
+    const sq = seqDe(d), cor = (assoc[d.id] || []).find(c => !ABSENTS.has(c.downloadUrl));
+    const tp = estCorrige(d) ? 'Corrigé' : (TYPES[d.catBase] || d.catBase);
     return `
     <div class="doc-row${absent ? ' absent' : ''}">
-      <span class="doc-row-num">${i + 1}</span>
-      <div class="doc-row-icon">${iconSVG(d.ext)}</div>
+      <span class="doc-row-num${sq ? ' seqn' : ''}">${sq ? 'S' + sq.n : i + 1}</span>
+      <span class="doc-row-tp">${esc(tp)}</span>
       <div class="doc-row-info">
         ${absent
-          ? `<span class="doc-row-title">${esc(d.title)}</span><div class="doc-row-desc">Bientôt disponible</div>`
-          : `<button class="doc-row-title" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${esc(d.title)}</button>`}
+          ? `<span class="doc-row-title">${esc(sq ? sq.nom : d.title)}</span><div class="doc-row-desc">Bientôt disponible</div>`
+          : `<button class="doc-row-title" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${esc(sq ? sq.nom : d.title)}</button>`}
         ${d.desc && !absent ? `<div class="doc-row-desc">${esc(d.desc)}</div>` : ''}
       </div>
+      ${cor ? `<button type="button" class="chip cor doc-row-cor" data-id="${esc(cor.id)}" onclick="dlDoc(this.dataset.id)">Corrigé</button>` : ''}
     </div>`;
   }).join('');
   verifierDocs(sorted);
