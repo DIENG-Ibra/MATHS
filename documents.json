@@ -409,7 +409,7 @@
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S2-Eleve-Probabilite-Conditionnelle.pdf",
+  "fichier": "S2-Eleve-probabilite-conditionnelle.pdf",
   "titre": "S2 - Probabilité Conditionnelle"
  },
  {
@@ -423,21 +423,21 @@
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S4-Eleve-Fonction-derivee.pdf",
+  "fichier": "S4-Eleve-fonction-derivee.pdf",
   "titre": "S4 - Fonction dérivée"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S5-Eleve-Suites-numeriques.pdf",
+  "fichier": "S5-Eleve-suites-numeriques.pdf",
   "titre": "S5 - Suites numériques"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S6-Eleve-Trigonometrie.pdf",
+  "fichier": "S6-Eleve-trigonometrie.pdf",
   "titre": "S6 - Trigonométrie"
  },
  {
@@ -493,14 +493,14 @@
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S4-Exo-Fonction-derivee.pdf",
+  "fichier": "S4-Exo-fonction-derivee.pdf",
   "titre": "S4 - Fiche d'exercices Fonction dérivée"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S5-Exo-Suites-numeriques.pdf",
+  "fichier": "S5-Exo-suites-numeriques.pdf",
   "titre": "S5 - Fiche d'exercices Suites numériques"
  },
  {
