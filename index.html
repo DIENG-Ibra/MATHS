@@ -16,6 +16,7 @@
        et ombre décalée, une nuance par classe.
        ============================================================ */
     :root {
+      --cap: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2052%22%20preserveAspectRatio=%22none%22%3E%3Cpath%20d=%22M0%200H24L19%2026C17.5%2036%2011%2046%200%2046Z%22%20fill=%22%23000%22/%3E%3Cpath%20d=%22M27.5%200L22.5%2026C21%2038%2014%2050%200%2050%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.6%22/%3E%3C/svg%3E");
       --paper:  #f2f5fb;
       --panel:  #ffffff;
       --wrap:   #e6edf9;
@@ -213,13 +214,14 @@
       [data-theme="dark"] .niveau-col { box-shadow: 3px 6px 0 #02060f; }
       .niveau-col > .niveau-sep { background: none; color: inherit; border-bottom: 0; padding: 0; justify-content: flex-start; }
       .niveau-col > .niveau-sep .niv-txt {
-        position: relative; display: inline-block; background: var(--cc); color: #fff;
-        padding: 0.6rem 1.2rem 0.6rem 1.2rem; margin: 0 22px 0 0; border-radius: 15px 0 0 0;
+        position: relative; display: inline-flex; align-items: center; height: 2.9rem; background: var(--cc); color: #fff;
+        padding: 0 1.2rem; margin: 0 40px 6px 0; border-radius: 15px 0 0 0;
       }
-      .niveau-col > .niveau-sep .niv-txt::after {   /* bord incliné et arrondi de l'onglet, doublé d'un filet */
-        content: ''; position: absolute; top: 0; bottom: 0; right: -14px; width: 28px;
-        background: var(--cc); border-radius: 0 0 16px 0; transform: skewX(-17deg);
-        box-shadow: 3px 0 0 var(--panel), 4.5px 0 0 var(--cc);
+      .niveau-col > .niveau-sep .niv-txt::before, .niveau-col > .niveau-sep .niv-txt::after { content: ''; position: absolute; background: var(--cc); }
+      .niveau-col > .niveau-sep .niv-txt::before { left: 0; right: 0; top: calc(100% + 2.9px); height: 1.6px; }   /* filet sous l'onglet */
+      .niveau-col > .niveau-sep .niv-txt::after {   /* bord incliné et arrondi, doublé d'un filet */
+        left: 100%; top: 0; width: 40px; height: calc(100% + 6px);
+        -webkit-mask: var(--cap) no-repeat 0 0 / 100% 100%; mask: var(--cap) no-repeat 0 0 / 100% 100%;
       }
       .niveau-col > .niveau-sep .niv-nom { position: relative; z-index: 1; }
       [data-theme="dark"] .niveau-col > .niveau-sep .niv-txt { color: #0b1630; }
@@ -364,17 +366,18 @@
     [data-theme="dark"] .docs-box { box-shadow: 3px 6px 0 #02060f; }
     .docs-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0; }
     .docs-title {
-      position: relative; display: inline-block; min-width: 0; background: var(--cc); color: var(--on-cc);
+      position: relative; display: inline-flex; align-items: center; height: 2.9rem; min-width: 0; background: var(--cc); color: var(--on-cc);
       font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2;
-      padding: 0.6rem 1.2rem; margin-right: 22px; border-radius: 15px 0 0 0;
+      padding: 0 1.2rem; margin: 0 40px 6px 0; border-radius: 15px 0 0 0;
     }
+    .docs-title::before, .docs-title::after { content: ''; position: absolute; background: var(--cc); }
+    .docs-title::before { left: 0; right: 0; top: calc(100% + 2.9px); height: 1.6px; }
     .docs-title::after {
-      content: ''; position: absolute; top: 0; bottom: 0; right: -14px; width: 28px;
-      background: var(--cc); border-radius: 0 0 16px 0; transform: skewX(-17deg);
-      box-shadow: 3px 0 0 var(--panel), 4.5px 0 0 var(--cc);
+      left: 100%; top: 0; width: 40px; height: calc(100% + 6px);
+      -webkit-mask: var(--cap) no-repeat 0 0 / 100% 100%; mask: var(--cap) no-repeat 0 0 / 100% 100%;
     }
     .doc-count { font-size: 0.9rem; white-space: nowrap; color: var(--soft); padding-right: 1.2rem; }
-    #docsList { padding-top: 0.35rem; }
+    #docsList { padding-top: 0; }
 
     .doc-row {
       display: flex; align-items: center; gap: 0.9rem;
