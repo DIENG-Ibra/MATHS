@@ -250,5 +250,12 @@
   "dossier": "1ere-Specialite/Exercices",
   "fichier": "S7-Exo-suite-arith-geo.pdf",
   "titre": "S7 - Fiche d'exercices suite arith geo"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S1-Eleve-Calcul-litteral.pdf",
+  "titre": "S1 - Cours Calcul litteral"
  }
 ]
