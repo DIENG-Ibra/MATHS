@@ -16,6 +16,7 @@
        et ombre décalée, une nuance par classe.
        ============================================================ */
     :root {
+      --cap-s: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%20-2%2040%2046%22%20width=%2240%22%20height=%2246%22%3E%3Cpath%20d=%22M0%200H32C26%200%2024.5%206%2022%2016C20%2026%2017%2036%207%2036H0Z%22%20fill=%22%23000%22/%3E%3Cpath%20d=%22M0%2040H8C19%2040%2022%2030%2024%2019C26%208%2028%20-1%2040%20-1%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
       --cap: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%20-2%2048%2056%22%20width=%2248%22%20height=%2256%22%3E%3Cpath%20d=%22M0%200H40C33%200%2031%208%2028%2021C25%2034%2021%2046%209%2046H0Z%22%20fill=%22%23000%22/%3E%3Cpath%20d=%22M0%2050H10C24%2050%2028%2038%2031%2024C34%2010%2036%20-1%2048%20-1%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%222%22/%3E%3C/svg%3E");
       --paper:  #f2f5fb;
       --panel:  #ffffff;
@@ -487,22 +488,24 @@
       [data-theme="dark"] .niveau-col { box-shadow: 3px 6px 0 #02060f; }
       .niveau-col > .niveau-sep, .niveau-col.open > .niveau-sep { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0; padding: 0 0 0.9rem; border-bottom: 0; background: none; }
       .niveau-col > .niveau-sep .niv-txt {
-        position: relative; display: inline-flex; align-items: center; height: 46px; background: var(--cc); color: #fff;
-        padding: 0 1.2rem; margin: 0 38px 6px 0; border-radius: 15px 0 0 0;
+        position: relative; display: inline-flex; align-items: center; height: 36px; background: var(--cc); color: #fff;
+        padding: 0 1rem; margin: 0 30px 5px 0; border-radius: 15px 0 0 0;
       }
       .niveau-col > .niveau-sep .niv-txt::before, .niveau-col > .niveau-sep .niv-txt::after { content: ''; position: absolute; background: var(--cc); }
       .niveau-col > .niveau-sep .niv-txt::before { left: 0; right: 0; top: calc(100% + 3px); height: 2px; }
       .niveau-col > .niveau-sep .niv-txt::after {
-        left: calc(100% - 10px); top: -2px; width: 48px; height: 56px;
-        -webkit-mask: var(--cap) no-repeat 0 0 / 48px 56px; mask: var(--cap) no-repeat 0 0 / 48px 56px;
+        left: calc(100% - 8px); top: -2px; width: 40px; height: 46px;
+        -webkit-mask: var(--cap-s) no-repeat 0 0 / 40px 46px; mask: var(--cap-s) no-repeat 0 0 / 40px 46px;
       }
       [data-theme="dark"] .niveau-col > .niveau-sep .niv-txt { color: #0b1630; }
-      .niveau-col > .niveau-sep .niv-nom { position: relative; z-index: 1; font-size: 1.45rem; }
-      .niveau-col > .niveau-sep .chev { width: 2rem; height: 2rem; margin: 7px 0.9rem 0 auto; }
+      .niveau-col > .niveau-sep .niv-nom { position: relative; z-index: 1; font-size: 1.25rem; }
+      .niveau-col > .niveau-sep .chev { width: 1.7rem; height: 1.7rem; margin: 4px 0.8rem 0 auto; }
       .niveau-col.open > .niveau-sep { padding-bottom: 0; }
-      .niveau-col > .niveau-sep .niv-sub { flex-basis: 100%; margin: 0; padding: 0.1rem 0.9rem 0; }
+      .niveau-col > .niveau-sep .niv-sub { flex-basis: 100%; margin: 0; padding: 0 0.9rem; }
       .niveau-col > .classe-card { margin: 0 0.9rem; }
       .niveau-col > .classe-card:last-child { margin-bottom: 0.9rem; }
+      .docs-title { height: 36px; padding: 0 1rem; margin: 0 30px 5px 0; font-size: 1.25rem; }
+      .docs-title::after { left: calc(100% - 8px); top: -2px; width: 40px; height: 46px; -webkit-mask: var(--cap-s) no-repeat 0 0 / 40px 46px; mask: var(--cap-s) no-repeat 0 0 / 40px 46px; }
     }
     @media (max-width: 600px) {
       .niveau-col { gap: 1.1rem; }
