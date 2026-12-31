@@ -208,6 +208,17 @@
       [data-theme="dark"] .niveau-col > .niveau-sep { color: #0b1630; }
       .niveau-col .classe-card { min-height: 5.4rem; box-shadow: none; border-color: var(--rule); border-left-color: var(--cc); background: var(--tint); }
       .niveau-col .classe-card:hover { border-color: var(--cc); box-shadow: 3px 3px 0 var(--cc); }
+      /* Cadre « propriété » des cours : onglet de titre à coin incliné, bord arrondi, ombre grise */
+      .niveau-col { border: 2px solid var(--cc); border-radius: 18px; overflow: hidden; box-shadow: 5px 6px 0 #aeb5c2; }
+      [data-theme="dark"] .niveau-col { box-shadow: 5px 6px 0 #02060f; }
+      .niveau-col > .niveau-sep { background: none; color: inherit; border-bottom: 2px solid var(--cc); padding: 0; justify-content: flex-start; }
+      .niveau-col > .niveau-sep .niv-txt {
+        display: inline-block; background: var(--cc); color: #fff;
+        padding: 0.6rem 2.6rem 0.6rem 1.2rem; border-radius: 16px 0 0 0;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+      }
+      [data-theme="dark"] .niveau-col > .niveau-sep .niv-txt { color: #0b1630; }
+      .niveau-col > .niveau-sep .niv-nom { font-size: 1.45rem; }
     }
     .screen-title {
       font-family: var(--serif); font-weight: 700; color: #fff; text-align: center;
