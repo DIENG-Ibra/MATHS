@@ -4,70 +4,70 @@
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S1-Eleve-Recurrence.pdf",
-  "titre": "S1 - Cours Recurrence"
+  "titre": "S1 - Recurrence"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S10-Eleve-Somme-VA-LGN.pdf",
-  "titre": "S10 - Cours Somme VA LGN"
+  "titre": "S10 - Somme VA LGN"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S2-Eleve-Limite-fonctions.pdf",
-  "titre": "S2 - Cours Limite fonctions"
+  "titre": "S2 - Limite fonctions"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S3-Eleve-Continuite-convexite.pdf",
-  "titre": "S3 - Cours Continuite convexite"
+  "titre": "S3 - Continuite convexite"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S4-Eleve-Geometrie-espace.pdf",
-  "titre": "S4 - Cours Geometrie espace"
+  "titre": "S4 - Geometrie espace"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S5-Eleve-Fonction-ln.pdf",
-  "titre": "S5 - Cours Fonction ln"
+  "titre": "S5 - Fonction ln"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S6-Eleve-Primitives-Eq-diff.pdf",
-  "titre": "S6 - Cours Primitives Eq diff"
+  "titre": "S6 - Primitives Eq diff"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S7-Eleve-Denombrement-Combinaison.pdf",
-  "titre": "S7 - Cours Denombrement Combinaison"
+  "titre": "S7 - Denombrement Combinaison"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S8-Eleve-Probabilite-Loi-binomiale.pdf",
-  "titre": "S8 - Cours Probabilite Loi binomiale"
+  "titre": "S8 - Probabilite Loi binomiale"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S9-Eleve-Calculs-integrales.pdf",
-  "titre": "S9 - Cours Calculs integrales"
+  "titre": "S9 - Calculs integrales"
  },
  {
   "classe": "Tle Spécialité",
@@ -144,49 +144,49 @@
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S1-Eleve-polynome-second-degre.pdf",
-  "titre": "S1 - Cours polynome second degre"
+  "titre": "S1 - polynome second degre"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S2-Eleve-probabilite-conditionnelle.pdf",
-  "titre": "S2 - Cours probabilite conditionnelle"
+  "titre": "S2 - probabilite conditionnelle"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S3-Eleve-nombre-derive.pdf",
-  "titre": "S3 - Cours nombre derive"
+  "titre": "S3 - nombre derive"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S4-Eleve-fonction-derivee.pdf",
-  "titre": "S4 - Cours fonction derivee"
+  "titre": "S4 - fonction derivee"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S5-Eleve-suites-numeriques.pdf",
-  "titre": "S5 - Cours suites numeriques"
+  "titre": "S5 - suites numeriques"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S6-Eleve-trigonometrie.pdf",
-  "titre": "S6 - Cours trigonometrie"
+  "titre": "S6 - trigonometrie"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
   "fichier": "S7-Eleve-suites-arith-geo.pdf",
-  "titre": "S7 - Cours suites arith geo"
+  "titre": "S7 - suites arith geo"
  },
  {
   "classe": "1ère Spécialité",
@@ -256,20 +256,13 @@
   "cat": "Cours",
   "dossier": "2nde-GT",
   "fichier": "S1-Eleve-Calcul-litteral.pdf",
-  "titre": "S1 - Cours Calcul littéral"
- },
- {
-  "classe": "Seconde GT",
-  "cat": "Cours",
-  "dossier": "2nde-GT",
-  "fichier": "S5-Eleve-Les-vecteurs.pdf",
-  "titre": "S5 - Cours Les vecteurs"
+  "titre": "S1 - Calcul littéral"
  },
  {
   "classe": "Seconde GT",
   "cat": "Cours",
   "dossier": "2nde-GT",
   "fichier": "S5-Eleve-Notion-de-vecteurs.pdf",
-  "titre": "S5 - Cours Notion de vecteurs"
+  "titre": "S5 - Notion de vecteurs"
  }
 ]
