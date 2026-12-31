@@ -998,10 +998,37 @@ function toast(msg, type = 'ok') {
 // ============================================================
 //  RESTAURER LA CLASSE AU RECHARGEMENT
 // ============================================================
-const _savedClasse = localStorage.getItem('dieng_classe');
-if (_savedClasse && DOCS_DROPBOX[_savedClasse] !== undefined) {
-  entrerClasse(_savedClasse);
+// documents.json est écrit par le moteur TeXShop « Publier » : il ajoute à la liste
+// ci-dessus les PDF publiés, sans modifier ce fichier. Les documents déjà listés
+// à la main (même nom de fichier dans la même classe) gardent leur titre.
+async function chargerListeAuto() {
+  try {
+    const r = await fetch('documents.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const liste = await r.json();
+    const connus = new Set();
+    Object.entries(DOCS_DROPBOX).forEach(([cl, docs]) =>
+      docs.forEach(d => connus.add(cl + '|' + String(d.downloadUrl || '').split('/').pop())));
+    liste.forEach((e, i) => {
+      if (!DOCS_DROPBOX[e.classe] || !e.fichier) return;
+      const cle = e.classe + '|' + encodeURIComponent(e.fichier);
+      if (connus.has(cle)) return;
+      connus.add(cle);
+      const cat = e.cat || 'Cours';
+      DOCS_DROPBOX[e.classe].push({
+        id: 'auto-' + i, title: e.titre || e.fichier.replace(/\.pdf$/i, ''),
+        cat, catBase: cat, ext: 'pdf', ...githubPDF(e.dossier, e.fichier),
+      });
+    });
+  } catch (err) { /* pas de liste automatique : on garde la liste écrite à la main */ }
 }
+
+chargerListeAuto().then(() => {
+  const _savedClasse = localStorage.getItem('dieng_classe');
+  if (_savedClasse && DOCS_DROPBOX[_savedClasse] !== undefined) {
+    entrerClasse(_savedClasse);
+  }
+});
 </script>
 </body>
 </html>
