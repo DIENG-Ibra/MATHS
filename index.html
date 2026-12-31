@@ -129,17 +129,29 @@
       position: relative; z-index: 2; width: 100%; height: 33vh;
       display: flex; align-items: flex-end; justify-content: center; padding: 0 1rem 1.5rem;
     }
-    /* Ordinateur : la photo du lycée s'affiche en entier, centrée, avec des bords qui se fondent dans le bleu */
+    /* Ordinateur : bandeau aligné sur les trois colonnes (Terminale → Seconde), page centrée sur un fond latéral */
     @media (min-width: 721px) {
-      #screen-classe { --hh: min(48vh, 40vw); background: linear-gradient(#14284f, #14284f) top / 100% var(--hh) no-repeat; }
+      :root { --side: #c3d1ec; }
+      [data-theme="dark"] { --side: #060c19; }
+      #screen-classe {
+        --hh: min(46vh, 38vw); --bw: min(980px, 100% - 2rem); --top: 1.6rem;
+        background:
+          linear-gradient(#14284f, #14284f) 50% var(--top) / var(--bw) var(--hh) no-repeat,
+          linear-gradient(to right, var(--side) calc(50% - 522px), var(--wrap) calc(50% - 522px), var(--wrap) calc(50% + 522px), var(--side) calc(50% + 522px));
+      }
+      #screen-classe::before, #screen-classe::after {
+        top: var(--top); left: 50%; right: auto; transform: translateX(-50%); height: var(--hh);
+      }
       #screen-classe::before {
-        left: 50%; right: auto; transform: translateX(-50%);
-        height: var(--hh); width: calc(var(--hh) * 2048 / 1416); max-width: 100%;
+        width: calc(var(--hh) * 2048 / 1416); max-width: var(--bw);
         background-size: cover;
         -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
                 mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
       }
-      #screen-classe::after, .screen-hero { height: var(--hh); }
+      #screen-classe::after { width: var(--bw); }
+      .screen-topbar { top: var(--top); left: 50%; right: auto; transform: translateX(-50%); width: var(--bw); padding: 1rem 1.2rem; }
+      .screen-hero { height: var(--hh); width: var(--bw); margin-top: var(--top); }
+      #screen-classe .classe-grid-wrap { width: min(1044px, 100%); background: transparent; }
     }
 
     /* ---- Accueil : recherche dans le bandeau + compteurs ---- */
