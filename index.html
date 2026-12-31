@@ -227,16 +227,6 @@
       .niveau-col > .niveau-sep .niv-nom { position: relative; z-index: 1; }
       [data-theme="dark"] .niveau-col > .niveau-sep .niv-txt { color: #0b1630; }
       .niveau-col > .niveau-sep .niv-nom { font-size: 1.45rem; }
-      /* Même pastille à flèche que sur mobile (panneaux toujours ouverts sur PC : flèche vers le haut) */
-      .niveau-col > .niveau-sep { cursor: default; }
-      .niveau-col > .niveau-sep .chev {
-        display: block; position: relative; flex-shrink: 0; width: 2rem; height: 2rem; margin: 7px 0.9rem 0 auto; border-radius: 50%; background: var(--cc);
-      }
-      .niveau-col > .niveau-sep .chev::after {
-        content: ''; position: absolute; left: 50%; top: 50%; width: 0.5rem; height: 0.5rem;
-        border-right: 2px solid var(--on-cc, #fff); border-bottom: 2px solid var(--on-cc, #fff);
-        transform: translate(-50%, -25%) rotate(-135deg);
-      }
     }
     .screen-title {
       font-family: var(--serif); font-weight: 700; color: #fff; text-align: center;
