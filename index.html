@@ -440,6 +440,40 @@
       .frise { padding: 0.8rem 0.9rem 0.5rem; }
       .doc-row-tp { flex-basis: auto; }
     }
+
+    /* ---- Page de classe : même format que l'accueil (bande photo sur fond, colonne centrale, ressources à droite) ---- */
+    #screen-main > header { position: relative; top: auto; height: 170px; min-height: 0; padding: 0; border: 0; display: block; overflow: hidden; background: #14284f; z-index: 2; }
+    #screen-main > header::before { content: ''; position: absolute; inset: 0; background: url('https://raw.githubusercontent.com/DIENG-Ibra/MATHS/main/lycee.jpg') center 40% / cover no-repeat; }
+    #screen-main > header::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,20,45,0.25) 0%, rgba(10,20,45,0.62) 80%, rgba(10,20,45,0.4) 100%); }
+    #screen-main .header-left { position: static; }
+    #screen-main .back-btn { position: absolute; top: 0.9rem; left: 1rem; z-index: 3; color: #fff; background: rgba(255,255,255,0.18); border-radius: 99px; padding: 0.35rem 0.9rem 0.35rem 0.6rem; }
+    #screen-main .back-btn:hover { background: rgba(255,255,255,0.3); color: #fff; }
+    #screen-main #themeMain { position: absolute; top: 0.9rem; right: 1rem; z-index: 3; background: rgba(255,255,255,0.92); border-color: transparent; color: #112a5c; }
+    [data-theme="dark"] #screen-main #themeMain { background: rgba(16,28,54,0.88); color: #e6edfc; }
+    #screen-main .header-classe { position: absolute; left: 0; right: 0; bottom: 1.1rem; z-index: 3; text-align: center; padding: 0; border: 0; color: #fff; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+    .classe-layout { width: min(1044px, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 0 1.2rem; align-items: start; padding: 0 1.2rem; position: relative; z-index: 1; }
+    .classe-main { min-width: 0; }
+    .classe-main .cat-tabs { max-width: none; padding: 1.6rem 0 0; }
+    .classe-main #view-docs { padding: 1.5rem 0 3rem; min-height: 0; }
+    .classe-main .docs-wrap { max-width: none; }
+    .classe-aside { margin-top: 1.6rem; position: sticky; top: 1rem; }
+    .classe-aside .docs-box { box-shadow: 3px 6px 0 #b4b9c4; }
+    .aside-grp { padding: 0.5rem 1.1rem 0.9rem; }
+    .aside-grp + .aside-grp { border-top: 1px dotted var(--soft); }
+    .aside-lab { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; color: var(--cc); margin: 0.5rem 0 0.25rem; }
+    .aside-lien { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.4rem 0; color: var(--ink); text-decoration: none; font-size: 0.95rem; line-height: 1.3; }
+    .aside-lien:hover { color: var(--cc); text-decoration: underline; text-underline-offset: 3px; }
+    .aside-lien .ico { width: 0.95rem; height: 0.95rem; color: var(--soft); }
+    .doc-count { display: none; }
+    @media (min-width: 721px) {
+      #screen-main { background: linear-gradient(to right, var(--side) calc(50% - 522px), var(--wrap) calc(50% - 522px), var(--wrap) calc(50% + 522px), var(--side) calc(50% + 522px)); min-height: 100vh; }
+      #screen-main > header { width: min(980px, 100% - 2rem); margin: 1.6rem auto 0; height: 200px; }
+    }
+    @media (max-width: 900px) {
+      .classe-layout { grid-template-columns: minmax(0, 1fr); padding: 0 1rem; }
+      .classe-aside { position: static; margin: 0 0 2.5rem; }
+      .classe-main #view-docs { padding-bottom: 1.8rem; }
+    }
     .empty { text-align: center; padding: 2.8rem 1.5rem; color: var(--soft); }
     .empty p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; max-width: 34ch; margin: 0 auto; }
 
@@ -690,8 +724,8 @@
 
   <div id="annoncesBar" style="display:none;"></div>
 
-  <div class="classe-band" id="classeBand" style="display:none;"></div>
-
+  <div class="classe-layout">
+  <div class="classe-main">
   <div class="cat-tabs" id="catTabs">
     <button class="cat-tab" data-cat="Séquences" style="display:none;">Séquences</button>
     <button class="cat-tab active" data-cat="Cours">Cours</button>
@@ -723,6 +757,10 @@
       </div>
     </div>
   </div>
+  </div><!-- fin classe-main -->
+
+  <aside class="classe-aside" id="classeAside" aria-label="Ressources"></aside>
+  </div><!-- fin classe-layout -->
 
 </div><!-- fin screen-main -->
 
@@ -783,7 +821,7 @@ function entrerClasse(classe) {
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
   const avecSeq = aDesSequences(DOCS_DROPBOX[classe] || []);
-  if (avecSeq) { if (!['Exercices', 'Évaluation', 'Annales', 'Autres', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
+  if (avecSeq) { if (!['Évaluation', 'Annales', 'Autres', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
   else if (catActive === 'Séquences') catActive = 'Cours';
   localStorage.setItem('dieng_classe', classe);
   $('searchInput').value = '';
@@ -796,8 +834,9 @@ function entrerClasse(classe) {
   if (tabAnnales) tabAnnales.style.display = sansAnnales ? 'none' : '';
   const tabSeq = document.querySelector('.cat-tab[data-cat="Séquences"]');
   if (tabSeq) tabSeq.style.display = avecSeq ? '' : 'none';
+  ['Cours', 'Exercices'].forEach(c => { const t = document.querySelector(`.cat-tab[data-cat="${c}"]`); if (t) t.style.display = avecSeq ? 'none' : ''; });
   marquerOnglets();
-  renderBand(classe);
+  renderAside(classe);
   updateWimsBtn(classe);
   renderAnnonces(classe);
   showTab('docs');
@@ -1021,6 +1060,31 @@ function listeSequences(docs) {
   map.forEach(e => { [e.cours, e.exo].forEach(x => { if (x && assoc[x.id]) e.cor.push(...assoc[x.id]); }); });
   return [...map.values()].sort((a, b) => a.n - b.n);
 }
+// ---- Ressources à droite de la page de classe (liens officiels, WIMS, révision) ----
+const LIEN_BO = {
+  'Tle Spécialité': ['Programme de spécialité (BO)', 'https://www.education.gouv.fr/bo/19/Special8/MENE1921246A.htm'],
+};
+const LIENS_OFFICIELS = [
+  ['Info Bac', 'https://eduscol.education.gouv.fr/bac'],
+  ['Épreuves terminales du bac général', 'https://eduscol.education.gouv.fr/5706/les-epreuves-terminales-du-baccalaureat-general'],
+  ['Bulletin officiel', 'https://www.education.gouv.fr/pid285/bulletin_officiel.html'],
+];
+const LIENS_REVISION = [
+  ['Maths et tiques', 'https://www.maths-et-tiques.fr'],
+  ['Lumni lycée', 'https://www.lumni.fr/lycee'],
+  ['Annabac', 'https://www.annabac.com'],
+  ['APMEP : annales du bac', 'https://www.apmep.fr'],
+];
+function renderAside(classe) {
+  const lien = (t, u) => `<a class="aside-lien" href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><svg class="ico"><use href="#i-externe"/></svg></a>`;
+  const off = (LIEN_BO[classe] ? [LIEN_BO[classe]] : []).concat(LIENS_OFFICIELS);
+  const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
+  $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
+    <div class="aside-grp"><div class="aside-lab">Sites officiels</div>${off.map(x => lien(x[0], x[1])).join('')}</div>
+    ${wims}
+    <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div></div>`;
+}
+
 function renderBand(classe) {
   const band = $('classeBand'), docs = DOCS_DROPBOX[classe] || [];
   const niv = NIVEAUX[COULEURS[classe]] || '';
@@ -1040,7 +1104,6 @@ function renderSeq(allDocs, q) {
   let seqs = listeSequences(allDocs);
   if (q) seqs = seqs.filter(e => (e.nom + ' s' + e.n).toLowerCase().includes(q));
   $('docsTitle').textContent = 'Programme';
-  $('docCount').textContent = `${seqs.length} séquence${seqs.length > 1 ? 's' : ''}`;
   const fr = $('frise');
   fr.style.display = seqs.length ? 'flex' : 'none';
   fr.innerHTML = seqs.map(e => `<button type="button" class="${e.cours && !ABSENTS.has(e.cours.downloadUrl) ? '' : 'off'}" title="${esc(e.nom)}" onclick="aller(${e.n})">S${e.n}</button>`).join('');
@@ -1063,6 +1126,10 @@ async function renderDocs() {
 
   const allDocs = await getDocsForClasse(classeActive);
   $('frise').style.display = 'none';
+  if (aDesSequences(allDocs) && (catActive === 'Cours' || catActive === 'Exercices')) {   // ces onglets sont regroupés dans « Séquences »
+    catActive = 'Séquences';
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === catActive));
+  }
   if (catActive === 'Séquences') { renderSeq(allDocs, q); return; }
 
   const filtered = allDocs.filter(d => {
@@ -1071,7 +1138,8 @@ async function renderDocs() {
     return true;
   });
 
-  const catName = catActive === 'all' ? 'Tous les documents' : catActive === 'Évaluation' ? 'Évaluations' : catActive;
+  const TITRES = { 'Cours': 'Cours', 'Exercices': 'Fiches d’exercices', 'Évaluation': 'Devoirs surveillés', 'Annales': 'Annales du bac', 'Autres': 'Documents' };
+  const catName = catActive === 'all' ? 'Tous les documents' : (TITRES[catActive] || catActive);
   $('docsTitle').textContent = catName;
   const nbDispo = filtered.filter(d => !ABSENTS.has(d.downloadUrl)).length;
   $('docCount').textContent  = `${nbDispo} document${nbDispo > 1 ? 's' : ''}`;
