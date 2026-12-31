@@ -282,7 +282,8 @@
     .classe-card:hover { box-shadow: 4px 4px 0 var(--cc); }
     .classe-card .nom { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.15; }
     .classe-card .desc { display: block; font-size: 0.85rem; color: var(--soft); margin-top: 0.25rem; }
-    .classe-card .ico { flex-shrink: 0; width: 1.2rem; height: 1.2rem; color: var(--cc); }
+    /* Flèche en pastille ronde, identique sur PC et mobile */
+    .classe-card .ico { flex-shrink: 0; box-sizing: border-box; width: 2rem; height: 2rem; padding: 0.5rem; border-radius: 50%; background: var(--cc); color: var(--on-cc, #fff); stroke-width: 2.2; }
 
     /* ============================================================
        EN-TÊTE DE CLASSE
