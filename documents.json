@@ -4,133 +4,175 @@
   "cat": "Cours",
   "dossier": "Tle-Specialite",
   "fichier": "S1-Eleve-Recurrence.pdf",
-  "titre": "S1 - Recurrence"
+  "titre": "S1 - Récurrence"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S10-Eleve-Somme-VA-LGN.pdf",
-  "titre": "S10 - Somme VA LGN"
+  "fichier": "S10-Eleve-Probabilite-et-Loi-binomiale.pdf",
+  "titre": "S10 - Probabilité et Loi binomiale"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S2-Eleve-Limite-fonctions.pdf",
-  "titre": "S2 - Limite fonctions"
+  "fichier": "S11-Eleve-Calculs-integrales.pdf",
+  "titre": "S11 - Calculs intégrales"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S3-Eleve-Continuite-convexite.pdf",
-  "titre": "S3 - Continuite convexite"
+  "fichier": "S12-Eleve-Somme-V-A-et-LGN.pdf",
+  "titre": "S12 - Somme V.A et LGN"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S4-Eleve-Geometrie-espace.pdf",
-  "titre": "S4 - Geometrie espace"
+  "fichier": "S13-Eleve-Fonction-Trigo.pdf",
+  "titre": "S13 - Fonction Trigo"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S5-Eleve-Fonction-ln.pdf",
-  "titre": "S5 - Fonction ln"
+  "fichier": "S2-Eleve-Limite-de-suites.pdf",
+  "titre": "S2 - Limite de suites"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S6-Eleve-Primitives-Eq-diff.pdf",
-  "titre": "S6 - Primitives Eq diff"
+  "fichier": "S3-Eleve-Limite-de-fonctions.pdf",
+  "titre": "S3 - Limite de fonctions"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S7-Eleve-Denombrement-Combinaison.pdf",
-  "titre": "S7 - Denombrement Combinaison"
+  "fichier": "S4-Eleve-Continuite-et-convexite-d-une-fonction.pdf",
+  "titre": "S4 - Continuité et convexité d'une fonction"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S8-Eleve-Probabilite-Loi-binomiale.pdf",
-  "titre": "S8 - Probabilite Loi binomiale"
+  "fichier": "S5-Eleve-Vecteurs-droites-et-plans-de-l-espace.pdf",
+  "titre": "S5 - Vecteurs droites et plans de l'espace"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Cours",
   "dossier": "Tle-Specialite",
-  "fichier": "S9-Eleve-Calculs-integrales.pdf",
-  "titre": "S9 - Calculs integrales"
+  "fichier": "S6-Eleve-Fonction-ln.pdf",
+  "titre": "S6 - Fonction ln"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S7-Eleve-Primitives-et-equations-differentielles.pdf",
+  "titre": "S7 - Primitives et équations différentielles"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S8-Eleve-Orthogonalite-et-distances-dans-l-espace.pdf",
+  "titre": "S8 - Orthogonalité et distances dans l'espace"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S9-Eleve-Denombrement-Combinaison.pdf",
+  "titre": "S9 - Dénombrement Combinaison"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S1-Eleve-Recurrence.pdf",
-  "titre": "S1 - Cours Recurrence"
+  "fichier": "S1-Exo-Recurrence.pdf",
+  "titre": "S1 - Fiche d'exercices Récurrence"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S10-Eleve-Somme-VA-LGN.pdf",
-  "titre": "S10 - Cours Somme VA LGN"
+  "fichier": "S10-Exo-Probabilite-et-Loi-binomiale.pdf",
+  "titre": "S10 - Fiche d'exercices Probabilité et Loi binomiale"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S2-Eleve-Limite-fonctions.pdf",
-  "titre": "S2 - Cours Limite fonctions"
+  "fichier": "S11-Exo-Calculs-integrales.pdf",
+  "titre": "S11 - Fiche d'exercices Calculs intégrales"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S3-Eleve-Continuite-convexite.pdf",
-  "titre": "S3 - Cours Continuite convexite"
+  "fichier": "S12-Exo-Somme-V-A-et-LGN.pdf",
+  "titre": "S12 - Fiche d'exercices Somme V.A et LGN"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S4-Eleve-Geometrie-espace.pdf",
-  "titre": "S4 - Cours Geometrie espace"
+  "fichier": "S2-Exo-Limite-de-suites.pdf",
+  "titre": "S2 - Fiche d'exercices Limite de suites"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S5-Eleve-Fonction-ln.pdf",
-  "titre": "S5 - Cours Fonction ln"
+  "fichier": "S3-Exo-Limite-de-fonctions.pdf",
+  "titre": "S3 - Fiche d'exercices Limite de fonctions"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S6-Eleve-Primitives-Eq-diff.pdf",
-  "titre": "S6 - Cours Primitives Eq diff"
+  "fichier": "S4-Exo-Continuite-et-convexite-d-une-fonction.pdf",
+  "titre": "S4 - Fiche d'exercices Continuité et convexité d'une fonction"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S7-Eleve-Denombrement-Combinaison.pdf",
-  "titre": "S7 - Cours Denombrement Combinaison"
+  "fichier": "S5-Exo-Vecteurs-droites-et-plans-de-l-espace.pdf",
+  "titre": "S5 - Fiche d'exercices Vecteurs droites et plans de l'espace"
  },
  {
   "classe": "Tle Spécialité",
   "cat": "Exercices",
   "dossier": "Tle-Specialite/Exercices",
-  "fichier": "S8-Eleve-Probabilite-Loi-binomiale.pdf",
-  "titre": "S8 - Cours Probabilite Loi binomiale"
+  "fichier": "S6-Exo-Fonction-ln.pdf",
+  "titre": "S6 - Fiche d'exercices Fonction ln"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S7-Exo-Primitives-et-equations-differentielles.pdf",
+  "titre": "S7 - Fiche d'exercices Primitives et équations différentielles"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S8-Exo-Orthogonalite-et-distances-dans-l-espace.pdf",
+  "titre": "S8 - Fiche d'exercices Orthogonalité et distances dans l'espace"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S9-Exo-Denombrement-Combinaison.pdf",
+  "titre": "S9 - Fiche d'exercices Dénombrement Combinaison"
  },
  {
   "classe": "Tle Spécialité",
@@ -140,116 +182,410 @@
   "titre": "Eval 1 Recurrence"
  },
  {
+  "classe": "Tle STMG",
+  "cat": "Cours",
+  "dossier": "Tle-STMG",
+  "fichier": "S1-Eleve-Statistique.pdf",
+  "titre": "S1 - Statistique"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Cours",
+  "dossier": "Tle-STMG",
+  "fichier": "S2-Eleve-Stat-a-2-variables.pdf",
+  "titre": "S2 - Stat à 2 variables"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Cours",
+  "dossier": "Tle-STMG",
+  "fichier": "S3-Eleve-Taux-d-evolution-moyen.pdf",
+  "titre": "S3 - Taux d'évolution moyen"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Cours",
+  "dossier": "Tle-STMG",
+  "fichier": "S4-Eleve-Variables-aleatoires.pdf",
+  "titre": "S4 - Variables aléatoires"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Cours",
+  "dossier": "Tle-STMG",
+  "fichier": "S5-Eleve-Loi-Binomiale.pdf",
+  "titre": "S5 - Loi Binomiale"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Exercices",
+  "dossier": "Tle-STMG/Exercices",
+  "fichier": "S1-Exo-Statistique.pdf",
+  "titre": "S1 - Fiche d'exercices Statistique"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Exercices",
+  "dossier": "Tle-STMG/Exercices",
+  "fichier": "S2-Exo-Stat-a-2-variables.pdf",
+  "titre": "S2 - Fiche d'exercices Stat à 2 variables"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Exercices",
+  "dossier": "Tle-STMG/Exercices",
+  "fichier": "S3-Exo-Taux-d-evolution-moyen.pdf",
+  "titre": "S3 - Fiche d'exercices Taux d'évolution moyen"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Exercices",
+  "dossier": "Tle-STMG/Exercices",
+  "fichier": "S4-Exo-Variables-aleatoires.pdf",
+  "titre": "S4 - Fiche d'exercices Variables aléatoires"
+ },
+ {
+  "classe": "Tle STMG",
+  "cat": "Exercices",
+  "dossier": "Tle-STMG/Exercices",
+  "fichier": "S5-Exo-Loi-Binomiale.pdf",
+  "titre": "S5 - Fiche d'exercices Loi Binomiale"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S1-Eleve-Rappel-derivee.pdf",
+  "titre": "S1 - Rappel dérivée"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S10-Eleve-Statistique.pdf",
+  "titre": "S10 - Statistique"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S2-Eleve-Fonction-ln.pdf",
+  "titre": "S2 - Fonction ln"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S3-Eleve-Les-suites.pdf",
+  "titre": "S3 - Les suites"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S4-Eleve-Limite-de-fonctions.pdf",
+  "titre": "S4 - Limite de fonctions"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S5-Eleve-Continuite-d-une-fonction.pdf",
+  "titre": "S5 - Continuité d'une fonction"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S6-Eleve-Etude-fonction-ln.pdf",
+  "titre": "S6 - Étude fonction ln"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S7-Eleve-Primitive-et-equation-differentielle.pdf",
+  "titre": "S7 - Primitive et équation différentielle"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S8-Eleve-Integrale.pdf",
+  "titre": "S8 - Intégrale"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Cours",
+  "dossier": "Tle-Complementaires",
+  "fichier": "S9-Eleve-Lois-de-probabilites-discretes.pdf",
+  "titre": "S9 - Lois de probabilités discrètes"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S1-Exo-Rappel-derivee.pdf",
+  "titre": "S1 - Fiche d'exercices Rappel dérivée"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S10-Exo-Statistique.pdf",
+  "titre": "S10 - Fiche d'exercices Statistique"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S2-Exo-Fonction-ln.pdf",
+  "titre": "S2 - Fiche d'exercices Fonction ln"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S3-Exo-Les-suites.pdf",
+  "titre": "S3 - Fiche d'exercices Les suites"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S4-Exo-Limite-de-fonctions.pdf",
+  "titre": "S4 - Fiche d'exercices Limite de fonctions"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S5-Exo-Continuite-d-une-fonction.pdf",
+  "titre": "S5 - Fiche d'exercices Continuité d'une fonction"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S6-Exo-Etude-fonction-ln.pdf",
+  "titre": "S6 - Fiche d'exercices Étude fonction ln"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S7-Exo-Primitive-et-equation-differentielle.pdf",
+  "titre": "S7 - Fiche d'exercices Primitive et équation différentielle"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S8-Exo-Integrale.pdf",
+  "titre": "S8 - Fiche d'exercices Intégrale"
+ },
+ {
+  "classe": "Tle Complémentaires",
+  "cat": "Exercices",
+  "dossier": "Tle-Complementaires/Exercices",
+  "fichier": "S9-Exo-Lois-de-probabilites-discretes.pdf",
+  "titre": "S9 - Fiche d'exercices Lois de probabilités discrètes"
+ },
+ {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S1-Eleve-polynome-second-degre.pdf",
-  "titre": "S1 - polynome second degre"
+  "fichier": "S1-Eleve-Second-degre.pdf",
+  "titre": "S1 - Second degré"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S2-Eleve-probabilite-conditionnelle.pdf",
-  "titre": "S2 - probabilite conditionnelle"
+  "fichier": "S10-Eleve-Variable-aleatoire.pdf",
+  "titre": "S10 - Variable aléatoire"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S3-Eleve-nombre-derive.pdf",
-  "titre": "S3 - nombre derive"
+  "fichier": "S2-Eleve-Probabilite-Conditionnelle.pdf",
+  "titre": "S2 - Probabilité Conditionnelle"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S4-Eleve-fonction-derivee.pdf",
-  "titre": "S4 - fonction derivee"
+  "fichier": "S3-Eleve-Notions-de-derivation.pdf",
+  "titre": "S3 - Notions de dérivation"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S5-Eleve-suites-numeriques.pdf",
-  "titre": "S5 - suites numeriques"
+  "fichier": "S4-Eleve-Fonction-derivee.pdf",
+  "titre": "S4 - Fonction dérivée"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S6-Eleve-trigonometrie.pdf",
-  "titre": "S6 - trigonometrie"
+  "fichier": "S5-Eleve-Suites-numeriques.pdf",
+  "titre": "S5 - Suites numériques"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Cours",
   "dossier": "1ere-Specialite",
-  "fichier": "S7-Eleve-suites-arith-geo.pdf",
-  "titre": "S7 - suites arith geo"
+  "fichier": "S6-Eleve-Trigonometrie.pdf",
+  "titre": "S6 - Trigonométrie"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S7-Eleve-Suites-arith-et-geo.pdf",
+  "titre": "S7 - Suites arith et géo"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S8-Eleve-Produit-scalaire-et-geometrie-reperee.pdf",
+  "titre": "S8 - Produit scalaire et géométrie repérée"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S9-Eleve-Fonction-exponentielle.pdf",
+  "titre": "S9 - Fonction exponentielle"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S1-Exo-1-polynome.pdf",
-  "titre": "S1 - Fiche d'exercices 1 polynome"
+  "fichier": "S1-Exo-Second-degre.pdf",
+  "titre": "S1 - Fiche d'exercices Second degré"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S1-Exo-2-prepa-eval.pdf",
-  "titre": "S1 - Fiche d'exercices 2 prepa eval"
+  "fichier": "S10-Exo-Variable-aleatoire.pdf",
+  "titre": "S10 - Fiche d'exercices Variable aléatoire"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S2-Exo-pobabilie-conditionnelle.pdf",
-  "titre": "S2 - Fiche d'exercices pobabilie conditionnelle"
+  "fichier": "S2-Exo-Probabilite-Conditionnelle.pdf",
+  "titre": "S2 - Fiche d'exercices Probabilité Conditionnelle"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S3-Exo-nombre-derive.pdf",
-  "titre": "S3 - Fiche d'exercices nombre derive"
+  "fichier": "S3-Exo-Notions-de-derivation.pdf",
+  "titre": "S3 - Fiche d'exercices Notions de dérivation"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S4-Exo-fonction-derivee.pdf",
-  "titre": "S4 - Fiche d'exercices fonction derivee"
+  "fichier": "S4-Exo-Fonction-derivee.pdf",
+  "titre": "S4 - Fiche d'exercices Fonction dérivée"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S5-Exo-suites-numeriques.pdf",
-  "titre": "S5 - Fiche d'exercices suites numeriques"
+  "fichier": "S5-Exo-Suites-numeriques.pdf",
+  "titre": "S5 - Fiche d'exercices Suites numériques"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S6-Exo-1-trigonometrie.pdf",
-  "titre": "S6 - Fiche d'exercices 1 trigonometrie"
+  "fichier": "S6-Exo-Trigonometrie.pdf",
+  "titre": "S6 - Fiche d'exercices Trigonométrie"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S6-Exo-2-trigonometrie.pdf",
-  "titre": "S6 - Fiche d'exercices 2 trigonometrie"
+  "fichier": "S7-Exo-Suites-arith-et-geo.pdf",
+  "titre": "S7 - Fiche d'exercices Suites arith et géo"
  },
  {
   "classe": "1ère Spécialité",
   "cat": "Exercices",
   "dossier": "1ere-Specialite/Exercices",
-  "fichier": "S7-Exo-suite-arith-geo.pdf",
-  "titre": "S7 - Fiche d'exercices suite arith geo"
+  "fichier": "S8-Exo-Produit-scalaire-et-geometrie-reperee.pdf",
+  "titre": "S8 - Fiche d'exercices Produit scalaire et géométrie repérée"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Autres",
+  "dossier": "1ere-Specialite/Autres",
+  "fichier": "Rentree-Tle-Spe-Exo.pdf",
+  "titre": "Rentrée Tle Spé - Exo"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Autres",
+  "dossier": "1ere-Specialite/Autres",
+  "fichier": "S3-Activites.pdf",
+  "titre": "S3 - Activités"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Cours",
+  "dossier": "1ere-Specifique",
+  "fichier": "S1-Eleve-Fonction-affine.pdf",
+  "titre": "S1 - Fonction affine"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Cours",
+  "dossier": "1ere-Specifique",
+  "fichier": "S2-Eleve-Informations-chiffrees.pdf",
+  "titre": "S2 - Informations chiffrées"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Cours",
+  "dossier": "1ere-Specifique",
+  "fichier": "S3-Eleve-Suite-arithmetique.pdf",
+  "titre": "S3 - Suite arithmétique"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Exercices",
+  "dossier": "1ere-Specifique/Exercices",
+  "fichier": "S1-Exo-Fonction-affine.pdf",
+  "titre": "S1 - Fiche d'exercices Fonction affine"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Exercices",
+  "dossier": "1ere-Specifique/Exercices",
+  "fichier": "S2-Exo-Informations-chiffrees.pdf",
+  "titre": "S2 - Fiche d'exercices Informations chiffrées"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Exercices",
+  "dossier": "1ere-Specifique/Exercices",
+  "fichier": "S3-Exo-Suite-arithmetique.pdf",
+  "titre": "S3 - Fiche d'exercices Suite arithmétique"
+ },
+ {
+  "classe": "1ère Spécifique",
+  "cat": "Autres",
+  "dossier": "1ere-Specifique/Autres",
+  "fichier": "S1-Problemes-application.pdf",
+  "titre": "S1 - Problèmes d'application"
  },
  {
   "classe": "Seconde GT",
@@ -262,7 +598,231 @@
   "classe": "Seconde GT",
   "cat": "Cours",
   "dossier": "2nde-GT",
+  "fichier": "S10-Eleve-Tableaux-de-signes-et-inequation.pdf",
+  "titre": "S10 - Tableaux de signes et inéquation"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S11-Eleve-Statistique.pdf",
+  "titre": "S11 - Statistique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S12-Eleve-Droites-du-plan.pdf",
+  "titre": "S12 - Droites du plan"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S13A-Eleve-Fonctions-de-reference.pdf",
+  "titre": "S13A - Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S13B-Eleve-Fonctions-de-reference.pdf",
+  "titre": "S13B - Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S13C-Eleve-Fonctions-de-reference.pdf",
+  "titre": "S13C - Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S13D-Eleve-Fonctions-de-reference.pdf",
+  "titre": "S13D - Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S14-Eleve-Frequence-et-Probabilite-Conditionnelle.pdf",
+  "titre": "S14 - Fréquence et Probabilité Conditionnelle"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S2-Eleve-Ensemble-et-calcul-algebrique.pdf",
+  "titre": "S2 - Ensemble et calcul algébrique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S3-Eleve-Intervalles-et-valeur-absolue.pdf",
+  "titre": "S3 - Intervalles et valeur absolue"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S4-Eleve-Equation-et-inequation.pdf",
+  "titre": "S4 - Équation et inéquation"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
   "fichier": "S5-Eleve-Notion-de-vecteurs.pdf",
   "titre": "S5 - Notion de vecteurs"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S6-Eleve-Fonction-et-representation-graphique.pdf",
+  "titre": "S6 - Fonction et représentation graphique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S7-Eleve-Notions-de-colinearite.pdf",
+  "titre": "S7 - Notions de colinéarité"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S8-Eleve-Proportion-et-pourcentage-d-evolution.pdf",
+  "titre": "S8 - Proportion et pourcentage d'évolution"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Cours",
+  "dossier": "2nde-GT",
+  "fichier": "S9-Eleve-Notions-de-Probabilite.pdf",
+  "titre": "S9 - Notions de Probabilité"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S1-Exo-Calcul-litteral.pdf",
+  "titre": "S1 - Fiche d'exercices Calcul littéral"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S10-Exo-Tableaux-de-signes-et-inequation.pdf",
+  "titre": "S10 - Fiche d'exercices Tableaux de signes et inéquation"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S11-Exo-Statistique.pdf",
+  "titre": "S11 - Fiche d'exercices Statistique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S12-Exo-Droites-du-plan.pdf",
+  "titre": "S12 - Fiche d'exercices Droites du plan"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S13A-Exo-Fonctions-de-reference.pdf",
+  "titre": "S13A - Fiche d'exercices Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S13B-Exo-Fonctions-de-reference.pdf",
+  "titre": "S13B - Fiche d'exercices Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S13C-Exo-Fonctions-de-reference.pdf",
+  "titre": "S13C - Fiche d'exercices Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S13D-Exo-Fonctions-de-reference.pdf",
+  "titre": "S13D - Fiche d'exercices Fonctions de référence"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S14-Exo-Frequence-et-Probabilite-Conditionnelle.pdf",
+  "titre": "S14 - Fiche d'exercices Fréquence et Probabilité Conditionnelle"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S2-Exo-Ensemble-et-calcul-algebrique.pdf",
+  "titre": "S2 - Fiche d'exercices Ensemble et calcul algébrique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S3-Exo-Intervalles-et-valeur-absolue.pdf",
+  "titre": "S3 - Fiche d'exercices Intervalles et valeur absolue"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S4-Exo-Equation-et-inequation.pdf",
+  "titre": "S4 - Fiche d'exercices Équation et inéquation"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S5-Exo-Notion-de-vecteurs.pdf",
+  "titre": "S5 - Fiche d'exercices Notion de vecteurs"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S6-Exo-Fonction-et-representation-graphique.pdf",
+  "titre": "S6 - Fiche d'exercices Fonction et représentation graphique"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S7-Exo-Notions-de-colinearite.pdf",
+  "titre": "S7 - Fiche d'exercices Notions de colinéarité"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S8-Exo-Proportion-et-pourcentage-d-evolution.pdf",
+  "titre": "S8 - Fiche d'exercices Proportion et pourcentage d'évolution"
+ },
+ {
+  "classe": "Seconde GT",
+  "cat": "Exercices",
+  "dossier": "2nde-GT/Exercices",
+  "fichier": "S9-Exo-Notions-de-Probabilite.pdf",
+  "titre": "S9 - Fiche d'exercices Notions de Probabilité"
  }
 ]
