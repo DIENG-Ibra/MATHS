@@ -914,7 +914,7 @@ function renderAnnonces(classe) {
 //  LIENS WIMS (onglet Exercices)
 // ============================================================
 const WIMS_LINKS = {
-  'Tle Spécialité': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&class=2449268&subclass=yes',
+  'Tle Spécialité': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authsupervisor&class=2449268',
   // Ajoutez les autres classes ici quand vous aurez leurs liens
 };
 
@@ -1062,16 +1062,15 @@ function listeSequences(docs) {
 }
 // ---- Ressources à droite de la page de classe (liens officiels, WIMS, révision) ----
 const LIEN_BO = {
-  'Tle Spécialité': ['Programme de spécialité (BO)', 'https://www.education.gouv.fr/bo/19/Special8/MENE1921246A.htm'],
+  'Tle Spécialité': ['Programme de spécialité (BO)', 'https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/90/7/spe246_annexe_1158907.pdf'],
 };
 const LIENS_OFFICIELS = [
   ['Info Bac', 'https://eduscol.education.gouv.fr/bac'],
   ['Épreuves terminales du bac général', 'https://eduscol.education.gouv.fr/5706/les-epreuves-terminales-du-baccalaureat-general'],
-  ['Bulletin officiel', 'https://www.education.gouv.fr/pid285/bulletin_officiel.html'],
 ];
 const LIENS_REVISION = [
   ['Maths et tiques', 'https://www.maths-et-tiques.fr'],
-  ['Lumni lycée', 'https://www.lumni.fr/lycee'],
+  ['Lumni lycée', 'https://www.lumni.fr/dossier/revisions-bac-mathematiques'],
   ['Annabac', 'https://www.annabac.com'],
   ['APMEP : annales du bac', 'https://www.apmep.fr'],
 ];
