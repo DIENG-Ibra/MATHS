@@ -52,11 +52,13 @@
     .cl-grenat { --cc: #8c1f3a; }
     .cl-sapin  { --cc: #1f5f45; }
     .cl-roi    { --cc: #2a4fc9; }
+    .cl-indigo { --cc: #4338a0; }
     [data-theme="dark"] .cl-bleu   { --cc: #6f9bea; }
     [data-theme="dark"] .cl-canard { --cc: #4cc0d4; }
     [data-theme="dark"] .cl-grenat { --cc: #e0788f; }
     [data-theme="dark"] .cl-sapin  { --cc: #5cc496; }
     [data-theme="dark"] .cl-roi    { --cc: #8da6ff; }
+    [data-theme="dark"] .cl-indigo { --cc: #aaa4ff; }
 
     html { color-scheme: light; scroll-behavior: smooth; }
     html[data-theme="dark"] { color-scheme: dark; }
@@ -414,6 +416,13 @@
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
 
+      <div class="niveau-sep">Seconde</div>
+
+      <button class="classe-card cl-indigo" onclick="entrerClasse('Seconde GT')">
+        <span><span class="nom">Seconde GT</span><span class="desc">Générale et technologique</span></span>
+        <svg class="ico"><use href="#i-fleche"/></svg>
+      </button>
+
     </div>
   </div>
 </div>
@@ -501,10 +510,11 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 // Nuance de chaque classe (comme sur les livrets)
 const COULEURS = {
   'Tle Spécialité':'cl-bleu', 'Tle STMG':'cl-grenat', 'Tle Complémentaires':'cl-sapin',
-  '1ère Spécialité':'cl-canard', '1ère STMG':'cl-roi', '1ère Spécifique':'cl-bleu'
+  '1ère Spécialité':'cl-canard', '1ère STMG':'cl-roi', '1ère Spécifique':'cl-bleu',
+  'Seconde GT':'cl-indigo'
 };
 // Classes sans épreuve : l'onglet Annales est masqué
-const SANS_ANNALES = ['Tle STMG', 'Tle Complémentaires'];
+const SANS_ANNALES = ['Tle STMG', 'Tle Complémentaires', 'Seconde GT'];
 
 // ============================================================
 //  THÈME
@@ -532,6 +542,7 @@ function entrerClasse(classe) {
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
   localStorage.setItem('dieng_classe', classe);
+  $('searchInput').value = '';
   $('screen-classe').style.display = 'none';
   $('screen-main').style.display   = 'block';
   $('screen-main').className       = COULEURS[classe] || 'cl-bleu';
@@ -596,6 +607,7 @@ const ANNONCES = {
   '1ère Spécialité': [],
   '1ère STMG': [],
   '1ère Spécifique': [],
+  'Seconde GT': [],
 };
 
 function renderAnnonces(classe) {
@@ -821,6 +833,10 @@ const DOCS_DROPBOX = {
   ],
   '1ère STMG': [],
   '1ère Spécifique': [],
+  // Exemple pour ajouter un document de Seconde :
+  // { id: '201', title: 'S1 - Cours Calcul numérique', cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 201,
+  //   ...githubPDF('2nde-GT', 'S1-Eleve-Calcul-numerique.pdf') },
+  'Seconde GT': [],
 };
 
 async function getDocsForClasse(classe) {
@@ -848,7 +864,7 @@ async function renderDocs() {
   $('docCount').textContent  = `${filtered.length} document${filtered.length > 1 ? 's' : ''}`;
 
   if (!filtered.length) {
-    list.innerHTML = `<div class="empty"><p>${q ? 'Aucun document ne correspond à cette recherche.' : 'Aucun document disponible pour le moment.'}</p></div>`;
+    list.innerHTML = `<div class="empty"><p>${q ? 'Aucun document ne correspond à cette recherche.' : `Aucun document dans « ${catName} » pour le moment.`}</p></div>`;
     return;
   }
 
