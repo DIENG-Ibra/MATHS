@@ -53,12 +53,19 @@
     .cl-sapin  { --cc: #1f5f45; }
     .cl-roi    { --cc: #2a4fc9; }
     .cl-indigo { --cc: #4338a0; }
+    /* Une nuance de bleu par niveau */
+    .cl-t { --cc: #17306e; }
+    .cl-p { --cc: #2563b8; }
+    .cl-s { --cc: #3a8fd0; }
     [data-theme="dark"] .cl-bleu   { --cc: #6f9bea; }
     [data-theme="dark"] .cl-canard { --cc: #4cc0d4; }
     [data-theme="dark"] .cl-grenat { --cc: #e0788f; }
     [data-theme="dark"] .cl-sapin  { --cc: #5cc496; }
     [data-theme="dark"] .cl-roi    { --cc: #8da6ff; }
     [data-theme="dark"] .cl-indigo { --cc: #aaa4ff; }
+    [data-theme="dark"] .cl-t { --cc: #5b7fd6; }
+    [data-theme="dark"] .cl-p { --cc: #6fa8f0; }
+    [data-theme="dark"] .cl-s { --cc: #8fd0f7; }
 
     html { color-scheme: light; scroll-behavior: smooth; }
     html[data-theme="dark"] { color-scheme: dark; }
@@ -426,46 +433,46 @@
 
     <div class="classe-grid">
 
-      <div class="niveau-col cl-bleu">
+      <div class="niveau-col cl-t">
       <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Terminale</span><span class="niv-sub">Spécialité · STMG · Complémentaires</span></span><span class="chev"></span></button>
 
-      <button class="classe-card cl-bleu" onclick="entrerClasse('Tle Spécialité')">
+      <button class="classe-card cl-t" onclick="entrerClasse('Tle Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
-      <button class="classe-card cl-grenat" onclick="entrerClasse('Tle STMG')">
+      <button class="classe-card cl-t" onclick="entrerClasse('Tle STMG')">
         <span><span class="nom">STMG</span><span class="desc">Mathématiques STMG</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
-      <button class="classe-card cl-sapin" onclick="entrerClasse('Tle Complémentaires')">
+      <button class="classe-card cl-t" onclick="entrerClasse('Tle Complémentaires')">
         <span><span class="nom">Maths complémentaires</span><span class="desc">Option mathématiques complémentaires</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
 
       </div>
 
-      <div class="niveau-col cl-canard">
+      <div class="niveau-col cl-p">
       <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Première</span><span class="niv-sub">Spécialité · STMG · Spécifique</span></span><span class="chev"></span></button>
 
-      <button class="classe-card cl-canard" onclick="entrerClasse('1ère Spécialité')">
+      <button class="classe-card cl-p" onclick="entrerClasse('1ère Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
-      <button class="classe-card cl-roi" onclick="entrerClasse('1ère STMG')">
+      <button class="classe-card cl-p" onclick="entrerClasse('1ère STMG')">
         <span><span class="nom">STMG</span><span class="desc">Mathématiques STMG</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
-      <button class="classe-card cl-bleu" onclick="entrerClasse('1ère Spécifique')">
+      <button class="classe-card cl-p" onclick="entrerClasse('1ère Spécifique')">
         <span><span class="nom">Spécifique</span><span class="desc">Mathématiques spécifiques</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
 
       </div>
 
-      <div class="niveau-col cl-indigo">
+      <div class="niveau-col cl-s">
       <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Seconde</span><span class="niv-sub">Seconde générale et technologique</span></span><span class="chev"></span></button>
 
-      <button class="classe-card cl-indigo" onclick="entrerClasse('Seconde GT')">
+      <button class="classe-card cl-s" onclick="entrerClasse('Seconde GT')">
         <span><span class="nom">Seconde GT</span><span class="desc">Générale et technologique</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
@@ -557,9 +564,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 // Nuance de chaque classe (comme sur les livrets)
 const COULEURS = {
-  'Tle Spécialité':'cl-bleu', 'Tle STMG':'cl-grenat', 'Tle Complémentaires':'cl-sapin',
-  '1ère Spécialité':'cl-canard', '1ère STMG':'cl-roi', '1ère Spécifique':'cl-bleu',
-  'Seconde GT':'cl-indigo'
+  'Tle Spécialité':'cl-t', 'Tle STMG':'cl-t', 'Tle Complémentaires':'cl-t',
+  '1ère Spécialité':'cl-p', '1ère STMG':'cl-p', '1ère Spécifique':'cl-p',
+  'Seconde GT':'cl-s'
 };
 // Classes sans épreuve : l'onglet Annales est masqué
 const SANS_ANNALES = ['Tle STMG', 'Tle Complémentaires', 'Seconde GT'];
