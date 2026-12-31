@@ -177,6 +177,32 @@
     .classe-card .cpt { display: block; font-size: 0.8rem; font-weight: 600; color: var(--cc); margin-top: 0.3rem; }
     .classe-card .cpt:empty { display: none; }
     @media (max-width: 720px) { .screen-hero { gap: 0.7rem; padding-bottom: 1.1rem; } .home-search input { font-size: 1rem; padding: 0.75rem 0.8rem 0.75rem 2.6rem; } }
+
+    /* ---- Accueil : panneaux de niveau et thèmes ---- */
+    .themes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 900px; margin: 0 auto 1.4rem; }
+    .themes-lab { align-self: center; color: var(--soft); font-size: 0.95rem; margin-right: 0.2rem; }
+    .theme-chip {
+      font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      background: var(--panel); color: var(--ink); border: 1px solid var(--ink); border-radius: 99px;
+      padding: 0.3rem 0.85rem; transition: background 0.12s, color 0.12s;
+    }
+    .theme-chip:hover, .theme-chip:focus-visible { background: var(--ink); color: var(--panel); outline: none; }
+    .niv-tot { display: none; }
+    @media (min-width: 721px) {
+      .classe-grid { align-items: stretch; }
+      .niveau-col { background: var(--panel); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--lift); padding: 0 0.9rem 1rem; gap: 0.8rem; }
+      .niveau-col > .niveau-sep {
+        background: var(--cc); color: #fff; align-items: center; justify-content: space-between;
+        margin: 0 -0.9rem; width: calc(100% + 1.8rem); padding: 0.65rem 1rem;
+      }
+      .niveau-col > .niveau-sep::after { display: none; }
+      .niv-tot { display: inline-block; font-family: var(--sans); font-size: 0.8rem; font-weight: 600; background: rgba(255,255,255,0.22); border-radius: 99px; padding: 0.15rem 0.65rem; white-space: nowrap; }
+      .niv-tot:empty { display: none; }
+      [data-theme="dark"] .niveau-col > .niveau-sep { color: #0b1630; }
+      [data-theme="dark"] .niv-tot { background: rgba(0,0,0,0.18); }
+      .niveau-col .classe-card { box-shadow: none; border-color: var(--rule); border-left-color: var(--cc); background: var(--tint); }
+      .niveau-col .classe-card:hover { border-color: var(--cc); box-shadow: 3px 3px 0 var(--cc); }
+    }
     .screen-title {
       font-family: var(--serif); font-weight: 700; color: #fff; text-align: center;
       font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.015em;
@@ -470,12 +496,22 @@
   </div>
 
   <div class="classe-grid-wrap">
-    <p class="screen-sub">Accédez directement à vos cours, exercices et évaluations.</p>
+    <div class="themes" role="group" aria-label="Rechercher par thème">
+      <span class="themes-lab">Par thème :</span>
+      <button type="button" class="theme-chip" onclick="chercherTheme('suite')">Suites</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('fonction')">Fonctions</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('limite')">Limites</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('dérivée')">Dérivation</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('intégral')">Intégrales</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('probabilit')">Probabilités</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('statistique')">Statistiques</button>
+      <button type="button" class="theme-chip" onclick="chercherTheme('vecteur')">Vecteurs</button>
+    </div>
 
     <div class="classe-grid">
 
       <div class="niveau-col cl-t">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Terminale</span><span class="niv-sub">Spécialité · STMG · Complémentaires</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Terminale</span><span class="niv-sub">Spécialité · STMG · Complémentaires</span></span><span class="niv-tot"></span><span class="chev"></span></button>
 
       <button class="classe-card cl-t" onclick="entrerClasse('Tle Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span><span class="cpt" data-classe="Tle Spécialité"></span></span>
@@ -493,7 +529,7 @@
       </div>
 
       <div class="niveau-col cl-p">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Première</span><span class="niv-sub">Spécialité · STMG · Spécifique</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Première</span><span class="niv-sub">Spécialité · STMG · Spécifique</span></span><span class="niv-tot"></span><span class="chev"></span></button>
 
       <button class="classe-card cl-p" onclick="entrerClasse('1ère Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span><span class="cpt" data-classe="1ère Spécialité"></span></span>
@@ -511,7 +547,7 @@
       </div>
 
       <div class="niveau-col cl-s">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Seconde</span><span class="niv-sub">Seconde générale et technologique</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Seconde</span><span class="niv-sub">Seconde générale et technologique</span></span><span class="niv-tot"></span><span class="chev"></span></button>
 
       <button class="classe-card cl-s" onclick="entrerClasse('Seconde GT')">
         <span><span class="nom">Seconde GT</span><span class="desc">Générale et technologique</span><span class="cpt" data-classe="Seconde GT"></span></span>
@@ -999,6 +1035,14 @@ function compteursAccueil() {
     if (n('Évaluation')) p.push(n('Évaluation') + ' évaluation' + (n('Évaluation') > 1 ? 's' : ''));
     el.textContent = p.join(' · ');
   });
+  document.querySelectorAll('.niveau-col').forEach(col => {
+    const tot = [...col.querySelectorAll('.cpt[data-classe]')].reduce((a, e) => a + (DOCS_DROPBOX[e.dataset.classe] || []).length, 0);
+    col.querySelector('.niv-tot').textContent = tot ? tot + ' documents' : '';
+  });
+}
+function chercherTheme(t) {
+  const i = $('homeSearch'); i.value = t; rechercheAccueil(); i.focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function rechercheAccueil() {
   const box = $('homeResults'), q = ($('homeSearch').value || '').trim().toLowerCase();
