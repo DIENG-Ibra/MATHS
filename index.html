@@ -730,7 +730,7 @@
     <button class="cat-tab" data-cat="Séquences" style="display:none;">Séquences</button>
     <button class="cat-tab active" data-cat="Cours">Cours</button>
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
-    <button class="cat-tab" data-cat="Évaluation">Évaluations</button>
+    <button class="cat-tab" data-cat="Évaluation">DST</button>
     <button class="cat-tab" data-cat="Annales">Annales</button>
     <button class="cat-tab" data-cat="Autres">Autres</button>
   </div>
@@ -1137,7 +1137,7 @@ async function renderDocs() {
     return true;
   });
 
-  const TITRES = { 'Cours': 'Cours', 'Exercices': 'Fiches d’exercices', 'Évaluation': 'Devoirs surveillés', 'Annales': 'Annales du bac', 'Autres': 'Documents' };
+  const TITRES = { 'Cours': 'Cours', 'Exercices': 'Fiches d’exercices', 'Évaluation': 'DST', 'Annales': 'Annales du bac', 'Autres': 'Documents' };
   const catName = catActive === 'all' ? 'Tous les documents' : (TITRES[catActive] || catActive);
   $('docsTitle').textContent = catName;
   const nbDispo = filtered.filter(d => !ABSENTS.has(d.downloadUrl)).length;
