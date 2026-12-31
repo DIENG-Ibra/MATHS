@@ -198,7 +198,7 @@
     }
     .theme-chip:hover, .theme-chip:focus-visible { background: var(--ink); color: var(--panel); outline: none; }
     @media (min-width: 721px) {
-      .classe-grid { align-items: stretch; }
+      #screen-classe .classe-grid { align-items: stretch; }
       .niveau-col { background: var(--panel); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--lift); padding: 0 0.9rem 1rem; gap: 0.8rem; }
       .niveau-col > .niveau-sep {
         background: var(--cc); color: #fff; align-items: center; justify-content: space-between;
@@ -206,7 +206,7 @@
       }
       .niveau-col > .niveau-sep::after { display: none; }
       [data-theme="dark"] .niveau-col > .niveau-sep { color: #0b1630; }
-      .niveau-col .classe-card { box-shadow: none; border-color: var(--rule); border-left-color: var(--cc); background: var(--tint); }
+      .niveau-col .classe-card { min-height: 5.4rem; box-shadow: none; border-color: var(--rule); border-left-color: var(--cc); background: var(--tint); }
       .niveau-col .classe-card:hover { border-color: var(--cc); box-shadow: 3px 3px 0 var(--cc); }
     }
     .screen-title {
@@ -528,7 +528,7 @@
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
       <button class="classe-card cl-t" onclick="entrerClasse('Tle Complémentaires')">
-        <span><span class="nom">Maths complémentaires</span><span class="desc">Option mathématiques complémentaires</span></span>
+        <span><span class="nom">Complémentaires</span><span class="desc">Option mathématiques</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
 
