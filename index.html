@@ -279,6 +279,10 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .doc-row-title:hover { color: var(--cc); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .doc-row.absent { opacity: 0.55; }
+    .doc-row.absent:hover { background: none; }
+    .doc-row.absent .doc-row-title { display: block; cursor: default; font-weight: 500; }
+    .doc-row.absent .doc-row-title:hover { color: inherit; text-decoration: none; }
     .doc-row-desc { font-size: 0.86rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .empty { text-align: center; padding: 2.8rem 1.5rem; color: var(--soft); }
@@ -590,6 +594,7 @@ function entrerClasse(classe) {
 
 function retourAccueil() {
   classeActive = null;
+  try { localStorage.removeItem('dieng_classe'); } catch (e) {}
   $('screen-main').style.display   = 'none';
   $('screen-classe').style.display = 'flex';
 }
@@ -892,7 +897,8 @@ async function renderDocs() {
 
   const catName = catActive === 'all' ? 'Tous les documents' : catActive === 'Évaluation' ? 'Évaluations' : catActive;
   $('docsTitle').textContent = catName;
-  $('docCount').textContent  = `${filtered.length} document${filtered.length > 1 ? 's' : ''}`;
+  const nbDispo = filtered.filter(d => !ABSENTS.has(d.downloadUrl)).length;
+  $('docCount').textContent  = `${nbDispo} document${nbDispo > 1 ? 's' : ''}`;
 
   if (!filtered.length) {
     list.innerHTML = `<div class="empty"><p>${q ? 'Aucun document ne correspond à cette recherche.' : `Aucun document dans « ${catName} » pour le moment.`}</p></div>`;
@@ -906,15 +912,38 @@ async function renderDocs() {
     return a.title.localeCompare(b.title, 'fr', { numeric: true });
   });
 
-  list.innerHTML = sorted.map((d, i) => `
-    <div class="doc-row">
+  list.innerHTML = sorted.map((d, i) => {
+    const absent = ABSENTS.has(d.downloadUrl);
+    return `
+    <div class="doc-row${absent ? ' absent' : ''}">
       <span class="doc-row-num">${i + 1}</span>
       <div class="doc-row-icon">${iconSVG(d.ext)}</div>
       <div class="doc-row-info">
-        <button class="doc-row-title" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${esc(d.title)}</button>
-        ${d.desc ? `<div class="doc-row-desc">${esc(d.desc)}</div>` : ''}
+        ${absent
+          ? `<span class="doc-row-title">${esc(d.title)}</span><div class="doc-row-desc">Bientôt disponible</div>`
+          : `<button class="doc-row-title" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${esc(d.title)}</button>`}
+        ${d.desc && !absent ? `<div class="doc-row-desc">${esc(d.desc)}</div>` : ''}
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  verifierDocs(sorted);
+}
+
+// Les fichiers introuvables (erreur 404) sont grisés au lieu d'ouvrir une page vide.
+const ABSENTS = new Set();
+const VERIFIES = new Set();
+async function verifierDocs(docs) {
+  const aTester = docs.filter(d => d.downloadUrl && !VERIFIES.has(d.downloadUrl));
+  if (!aTester.length) return;
+  aTester.forEach(d => VERIFIES.add(d.downloadUrl));
+  let nouveau = false;
+  await Promise.all(aTester.map(async d => {
+    try {
+      const r = await fetch(d.downloadUrl, { method: 'HEAD' });
+      if (r.status === 404) { ABSENTS.add(d.downloadUrl); nouveau = true; }
+    } catch (e) { /* hors ligne : on laisse le lien actif */ }
+  }));
+  if (nouveau) renderDocs();
 }
 
 function iconSVG(ext) {
