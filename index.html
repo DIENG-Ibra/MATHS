@@ -472,6 +472,27 @@
       .niveau-col.open .niveau-sep .chev::after { transform: translate(-50%, -25%) rotate(-135deg); }
       .niveau-col:not(.open) > .classe-card { display: none; }
       .niveau-sep:focus-visible { outline: 2px solid var(--cc, var(--ink)); outline-offset: 2px; }
+      /* Mobile : même cadre « propriété » (onglet incliné) que sur PC */
+      .niveau-col, .niveau-col.open { border: 2px solid var(--cc); border-radius: 18px; overflow: hidden; padding: 0; gap: 0.9rem; box-shadow: 3px 6px 0 #b4b9c4; }
+      [data-theme="dark"] .niveau-col { box-shadow: 3px 6px 0 #02060f; }
+      .niveau-col > .niveau-sep, .niveau-col.open > .niveau-sep { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0; padding: 0 0 0.9rem; border-bottom: 0; background: none; }
+      .niveau-col > .niveau-sep .niv-txt {
+        position: relative; display: inline-flex; align-items: center; height: 46px; background: var(--cc); color: #fff;
+        padding: 0 1.2rem; margin: 0 38px 6px 0; border-radius: 15px 0 0 0;
+      }
+      .niveau-col > .niveau-sep .niv-txt::before, .niveau-col > .niveau-sep .niv-txt::after { content: ''; position: absolute; background: var(--cc); }
+      .niveau-col > .niveau-sep .niv-txt::before { left: 0; right: 0; top: calc(100% + 3px); height: 2px; }
+      .niveau-col > .niveau-sep .niv-txt::after {
+        left: calc(100% - 10px); top: -2px; width: 48px; height: 56px;
+        -webkit-mask: var(--cap) no-repeat 0 0 / 48px 56px; mask: var(--cap) no-repeat 0 0 / 48px 56px;
+      }
+      [data-theme="dark"] .niveau-col > .niveau-sep .niv-txt { color: #0b1630; }
+      .niveau-col > .niveau-sep .niv-nom { position: relative; z-index: 1; font-size: 1.45rem; }
+      .niveau-col > .niveau-sep .chev { width: 2rem; height: 2rem; margin: 7px 0.9rem 0 auto; }
+      .niveau-col.open > .niveau-sep { padding-bottom: 0; }
+      .niveau-col > .niveau-sep .niv-sub { flex-basis: 100%; margin: 0; padding: 0.1rem 0.9rem 0; }
+      .niveau-col > .classe-card { margin: 0 0.9rem; }
+      .niveau-col > .classe-card:last-child { margin-bottom: 0.9rem; }
     }
     @media (max-width: 600px) {
       .niveau-col { gap: 1.1rem; }
@@ -545,7 +566,7 @@
     <div class="classe-grid">
 
       <div class="niveau-col cl-t">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Terminale</span><span class="niv-sub">Spécialité · STMG · Complémentaires</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Terminale</span></span><span class="chev"></span><span class="niv-sub">Spécialité · STMG · Complémentaires</span></button>
 
       <button class="classe-card cl-t" onclick="entrerClasse('Tle Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span></span>
@@ -563,7 +584,7 @@
       </div>
 
       <div class="niveau-col cl-p">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Première</span><span class="niv-sub">Spécialité · STMG · Spécifique</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Première</span></span><span class="chev"></span><span class="niv-sub">Spécialité · STMG · Spécifique</span></button>
 
       <button class="classe-card cl-p" onclick="entrerClasse('1ère Spécialité')">
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span></span>
@@ -581,7 +602,7 @@
       </div>
 
       <div class="niveau-col cl-s">
-      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Seconde</span><span class="niv-sub">Seconde générale et technologique</span></span><span class="chev"></span></button>
+      <button type="button" class="niveau-sep" aria-expanded="false" onclick="toggleNiveau(this)"><span class="niv-txt"><span class="niv-nom">Seconde</span></span><span class="chev"></span><span class="niv-sub">Seconde générale et technologique</span></button>
 
       <button class="classe-card cl-s" onclick="entrerClasse('Seconde GT')">
         <span><span class="nom">Seconde GT</span><span class="desc">Générale et technologique</span></span>
