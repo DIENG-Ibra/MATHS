@@ -1,0 +1,254 @@
+[
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S1-Eleve-Recurrence.pdf",
+  "titre": "S1 - Cours Recurrence"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S10-Eleve-Somme-VA-LGN.pdf",
+  "titre": "S10 - Cours Somme VA LGN"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S2-Eleve-Limite-fonctions.pdf",
+  "titre": "S2 - Cours Limite fonctions"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S3-Eleve-Continuite-convexite.pdf",
+  "titre": "S3 - Cours Continuite convexite"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S4-Eleve-Geometrie-espace.pdf",
+  "titre": "S4 - Cours Geometrie espace"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S5-Eleve-Fonction-ln.pdf",
+  "titre": "S5 - Cours Fonction ln"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S6-Eleve-Primitives-Eq-diff.pdf",
+  "titre": "S6 - Cours Primitives Eq diff"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S7-Eleve-Denombrement-Combinaison.pdf",
+  "titre": "S7 - Cours Denombrement Combinaison"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S8-Eleve-Probabilite-Loi-binomiale.pdf",
+  "titre": "S8 - Cours Probabilite Loi binomiale"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Cours",
+  "dossier": "Tle-Specialite",
+  "fichier": "S9-Eleve-Calculs-integrales.pdf",
+  "titre": "S9 - Cours Calculs integrales"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S1-Eleve-Recurrence.pdf",
+  "titre": "S1 - Cours Recurrence"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S10-Eleve-Somme-VA-LGN.pdf",
+  "titre": "S10 - Cours Somme VA LGN"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S2-Eleve-Limite-fonctions.pdf",
+  "titre": "S2 - Cours Limite fonctions"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S3-Eleve-Continuite-convexite.pdf",
+  "titre": "S3 - Cours Continuite convexite"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S4-Eleve-Geometrie-espace.pdf",
+  "titre": "S4 - Cours Geometrie espace"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S5-Eleve-Fonction-ln.pdf",
+  "titre": "S5 - Cours Fonction ln"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S6-Eleve-Primitives-Eq-diff.pdf",
+  "titre": "S6 - Cours Primitives Eq diff"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S7-Eleve-Denombrement-Combinaison.pdf",
+  "titre": "S7 - Cours Denombrement Combinaison"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Exercices",
+  "dossier": "Tle-Specialite/Exercices",
+  "fichier": "S8-Eleve-Probabilite-Loi-binomiale.pdf",
+  "titre": "S8 - Cours Probabilite Loi binomiale"
+ },
+ {
+  "classe": "Tle Spécialité",
+  "cat": "Évaluation",
+  "dossier": "Tle-Specialite/Evaluations",
+  "fichier": "Eval-1-Recurrence.pdf",
+  "titre": "Eval 1 Recurrence"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S1-Eleve-polynome-second-degre.pdf",
+  "titre": "S1 - Cours polynome second degre"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S2-Eleve-probabilite-conditionnelle.pdf",
+  "titre": "S2 - Cours probabilite conditionnelle"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S3-Eleve-nombre-derive.pdf",
+  "titre": "S3 - Cours nombre derive"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S4-Eleve-fonction-derivee.pdf",
+  "titre": "S4 - Cours fonction derivee"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S5-Eleve-suites-numeriques.pdf",
+  "titre": "S5 - Cours suites numeriques"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S6-Eleve-trigonometrie.pdf",
+  "titre": "S6 - Cours trigonometrie"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Cours",
+  "dossier": "1ere-Specialite",
+  "fichier": "S7-Eleve-suites-arith-geo.pdf",
+  "titre": "S7 - Cours suites arith geo"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S1-Exo-1-polynome.pdf",
+  "titre": "S1 - Fiche d'exercices 1 polynome"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S1-Exo-2-prepa-eval.pdf",
+  "titre": "S1 - Fiche d'exercices 2 prepa eval"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S2-Exo-pobabilie-conditionnelle.pdf",
+  "titre": "S2 - Fiche d'exercices pobabilie conditionnelle"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S3-Exo-nombre-derive.pdf",
+  "titre": "S3 - Fiche d'exercices nombre derive"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S4-Exo-fonction-derivee.pdf",
+  "titre": "S4 - Fiche d'exercices fonction derivee"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S5-Exo-suites-numeriques.pdf",
+  "titre": "S5 - Fiche d'exercices suites numeriques"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S6-Exo-1-trigonometrie.pdf",
+  "titre": "S6 - Fiche d'exercices 1 trigonometrie"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S6-Exo-2-trigonometrie.pdf",
+  "titre": "S6 - Fiche d'exercices 2 trigonometrie"
+ },
+ {
+  "classe": "1ère Spécialité",
+  "cat": "Exercices",
+  "dossier": "1ere-Specialite/Exercices",
+  "fichier": "S7-Exo-suite-arith-geo.pdf",
+  "titre": "S7 - Fiche d'exercices suite arith geo"
+ }
+]
