@@ -256,14 +256,7 @@
   "cat": "Cours",
   "dossier": "2nde-GT",
   "fichier": "S1-Eleve-Calcul-litteral.pdf",
-  "titre": "S1 - Cours Calcul litteral"
- },
- {
-  "classe": "Seconde GT",
-  "cat": "Cours",
-  "dossier": "2nde-GT",
-  "fichier": "S1-Eleve-Les.pdf",
-  "titre": "S1 - Cours Les"
+  "titre": "S1 - Cours Calcul littéral"
  },
  {
   "classe": "Seconde GT",
@@ -271,12 +264,5 @@
   "dossier": "2nde-GT",
   "fichier": "S5-Eleve-Les-vecteurs.pdf",
   "titre": "S5 - Cours Les vecteurs"
- },
- {
-  "classe": "Seconde GT",
-  "cat": "Cours",
-  "dossier": "2nde-GT",
-  "fichier": "S5-Eleve-Les.pdf",
-  "titre": "S5 - Cours Les"
  }
 ]
