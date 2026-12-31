@@ -702,95 +702,6 @@ function githubPDF(dossier, fichier) {
 
 const DOCS_DROPBOX = {
   'Tle Spécialité': [
-    {
-      id: '1', title: 'S1 - Cours Récurrence et Suites', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S1-Eleve-Recurrence.pdf'),
-    },
-    {
-      id: '2', title: 'S2 - Cours Limites de fonction', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S2-Eleve-Limite-fonctions.pdf'),
-    },
-    {
-      id: '3', title: 'S3 - Cours Continuité et convexité', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S3-Eleve-Continuite-convexite.pdf'),
-    },
-    {
-      id: '4', title: 'S4 - Cours Géométrie dans l\'espace', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S4-Eleve-Geometrie-espace.pdf'),
-    },
-    {
-      id: '5', title: 'S5 - Cours Fonction ln', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S5-Eleve-Fonction-ln.pdf'),
-    },
-    {
-      id: '6', title: 'S6 - Cours Primitives et Équations diff.', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S6-Eleve-Primitives-Eq-diff.pdf'),
-    },
-    {
-      id: '7', title: 'S7 - Cours Dénombrement Combinaison', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S7-Eleve-Denombrement-Combinaison.pdf'),
-    },
-    {
-      id: '8', title: 'S8 - Cours Probabilité et Loi binomiale', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S8-Eleve-Probabilite-Loi-binomiale.pdf'),
-    },
-    {
-      id: '9', title: 'S9 - Cours Calculs intégrales', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S9-Eleve-Calculs-integrales.pdf'),
-    },
-    {
-      id: '10', title: 'S10 - Cours Somme V.A et LGN', cat: 'Cours', catBase: 'Cours', ext: 'pdf',
-      ...githubPDF('Tle-Specialite', 'S10-Eleve-Somme-VA-LGN.pdf'),
-    },
-    {
-      id: '11', title: 'S1 - Fiche d\'exercices N° 1 : Récurrence', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S1-Exo-1-Recurrence.pdf'),
-    },
-    {
-      id: '12', title: 'S1 - Fiche d\'exercices N° 2 : Limite de suites', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S1-Exo-2-Limite-suites.pdf'),
-    },
-    {
-      id: '13', title: 'S2 - Fiche d\'exercices : Limite de fonctions', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S2-Exo-Limite-fonctions.pdf'),
-    },
-    {
-      id: '14', title: 'S3 - Fiche d\'exercices : Continuité et convexité', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S3-Exo-Continuite-convexite.pdf'),
-    },
-    {
-      id: '15', title: 'S4 - Fiche d\'exercices N° 1 : Rappels', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S4-Exo-1-Rappels.pdf'),
-    },
-    {
-      id: '16', title: 'S4 - Fiche d\'exercices N° 2 : Géométrie dans l\'espace', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S4-Exo-2-Geometrie-espace.pdf'),
-    },
-    {
-      id: '17', title: 'S5 - Fiche d\'exercices : Fonction ln', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S5-Exo-Fonction-ln.pdf'),
-    },
-    {
-      id: '18', title: 'S6 - Fiche d\'exercices : Primitives et Éq. diff.', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S6-Exo-Primitives-Eq-diff.pdf'),
-    },
-    {
-      id: '19', title: 'S7 - Fiche d\'exercices : Dénombrement Combinaison', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S7-Exo-Denombrement-Combinaison.pdf'),
-    },
-    {
-      id: '20', title: 'S8 - Fiche d\'exercices : Probabilité et Loi binomiale', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S8-Exo-Probabilite-Loi-binomiale.pdf'),
-    },
-    {
-      id: '21', title: 'S9 - Fiche d\'exercices : Calculs intégrales', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S9-Exo-Calculs-integrales.pdf'),
-    },
-    {
-      id: '22', title: 'S10 - Fiche d\'exercices : Somme V.A et LGN', cat: 'Exercices', catBase: 'Exercices', ext: 'pdf',
-      ...githubPDF('Tle-Specialite/Exercices', 'S10-Exo-Somme-VA-LGN.pdf'),
-    },
-
     // --- ÉVALUATIONS ---
     // Décommenter chaque bloc après avoir uploadé le PDF correspondant
     // dans le dossier Tle-Specialite/Evaluations/ sur GitHub
@@ -848,24 +759,7 @@ const DOCS_DROPBOX = {
   'Tle STMG': [],
   'Tle Complémentaires': [],
   '1ère Spécialité': [
-    { id: '101', title: 'C1 - Cours Polynôme du Second degré',      cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 101, ...githubPDF('1ere-Specialite', 'S1-Eleve-polynome-second-degre.pdf') },
-    { id: '102', title: 'C2 - Cours Probabilité conditionnelle',     cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 102, ...githubPDF('1ere-Specialite', 'S2-Eleve-probabilite-conditionnelle.pdf') },
-    { id: '103', title: 'C3 - Cours Nombre dérivé',                  cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 103, ...githubPDF('1ere-Specialite', 'S3-Eleve-nombre-derive.pdf') },
-    { id: '104', title: 'C4 - Cours Fonction dérivée',               cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 104, ...githubPDF('1ere-Specialite', 'S4-Eleve-fonction-derivee.pdf') },
-    { id: '105', title: 'C5 - Cours Suites numériques',              cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 105, ...githubPDF('1ere-Specialite', 'S5-Eleve-suites-numeriques.pdf') },
-    { id: '106', title: 'C6 - Cours Trigonométrie',                  cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 106, ...githubPDF('1ere-Specialite', 'S6-Eleve-trigonometrie.pdf') },
-    { id: '107', title: 'C7 - Cours Suites arithmétiques et géom.',  cat: 'Cours', catBase: 'Cours', ext: 'pdf', order: 107, ...githubPDF('1ere-Specialite', 'S7-Eleve-suites-arith-geo.pdf') },
-
-    // --- EXERCICES ---
-    { id: '111', title: 'C1 - Fiche d\'exercices N° 1 : Polynôme du Second degré',  cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 111, ...githubPDF('1ere-Specialite/Exercices', 'S1-Exo-1-polynome.pdf') },
-    { id: '112', title: 'C1 - Fiche d\'exercices N° 2 : Prépa évaluation',           cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 112, ...githubPDF('1ere-Specialite/Exercices', 'S1-Exo-2-prepa-eval.pdf') },
-    { id: '113', title: 'C2 - Fiche d\'exercices : Probabilité conditionnelle',      cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 113, ...githubPDF('1ere-Specialite/Exercices', 'S2-Exo-pobabilie-conditionnelle.pdf') },
-    { id: '114', title: 'C3 - Fiche d\'exercices : Nombre dérivé',                   cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 114, ...githubPDF('1ere-Specialite/Exercices', 'S3-Exo-nombre-derive.pdf') },
-    { id: '115', title: 'C4 - Fiche d\'exercices : Fonction dérivée',                cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 115, ...githubPDF('1ere-Specialite/Exercices', 'S4-Exo-fonction-derivee.pdf') },
-    { id: '116', title: 'C5 - Fiche d\'exercices : Suites numériques',               cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 116, ...githubPDF('1ere-Specialite/Exercices', 'S5-Exo-suites-numeriques.pdf') },
-    { id: '117', title: 'C6 - Fiche d\'exercices N° 1 : Trigonométrie',              cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 117, ...githubPDF('1ere-Specialite/Exercices', 'S6-Exo-1-trigonometrie.pdf') },
-    { id: '118', title: 'C6 - Fiche d\'exercices N° 2 : Trigonométrie',              cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 118, ...githubPDF('1ere-Specialite/Exercices', 'S6-Exo-2-trigonometrie.pdf') },
-    { id: '119', title: 'C7 - Fiche d\'exercices : Suites arithmétiques et géom.',   cat: 'Exercices', catBase: 'Exercices', ext: 'pdf', order: 119, ...githubPDF('1ere-Specialite/Exercices', 'S7-Exo-suite-arith-geo.pdf') },
+    // Les cours et exercices viennent de documents.json (liste automatique)
   ],
   '1ère STMG': [],
   '1ère Spécifique': [],
