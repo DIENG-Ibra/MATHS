@@ -698,7 +698,7 @@
         <span><span class="nom">Spécialité maths</span><span class="desc">Programme de spécialité</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
-      <button class="classe-card cl-p" onclick="entrerClasse('1ère STMG')">
+      <button class="classe-card cl-p" onclick="entrerClasse('1ère STMG')" style="display:none">
         <span><span class="nom">STMG</span><span class="desc">Mathématiques STMG</span></span>
         <svg class="ico"><use href="#i-fleche"/></svg>
       </button>
@@ -1123,6 +1123,9 @@ function listeSequences(docs) {
 }
 // ---- Ressources à droite de la page de classe (liens officiels, WIMS, révision) ----
 const LIEN_BO = {
+  'Tle STMG': ['Programme de terminale (BO)', 'https://www.education.gouv.fr/bo/19/Special8/MENE1921242A.htm'],
+  'Tle Complémentaires': ['Programme de complémentaires (BO)', 'https://www.education.gouv.fr/bo/19/Special8/MENE1921265A.htm'],
+  '1ère Spécifique': ['Programme de maths spécifiques (BO)', 'https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602916A'],
   'Seconde GT': ['Programme de seconde (BO)', 'https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A'],
   '1ère Spécialité': ['Programme de spécialité (BO)', 'https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602917A'],
   'Tle Spécialité': ['Programme de spécialité (BO)', 'https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/90/7/spe246_annexe_1158907.pdf'],
@@ -1140,7 +1143,8 @@ function renderAside(classe) {
   const lien = (t, u) => `<a class="aside-lien" href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><svg class="ico"><use href="#i-externe"/></svg></a>`;
   let off = (LIEN_BO[classe] ? [LIEN_BO[classe]] : []).concat(LIENS_OFFICIELS);
   if (classe === 'Seconde GT') off = off.filter(x => !/Épreuves terminales/.test(x[0]));
-  if (classe === '1ère Spécialité') off = off.map(x => /Épreuves terminales/.test(x[0]) ? ['Épreuve anticipée de maths (BO)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N'] : x);
+  if (classe === 'Tle STMG') off = off.filter(x => !/Épreuves terminales/.test(x[0]));
+  if (classe === '1ère Spécialité' || classe === '1ère Spécifique') off = off.map(x => /Épreuves terminales/.test(x[0]) ? ['Épreuve anticipée de maths (BO)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N'] : x);
   const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
   const bac = (classe === 'Tle Spécialité' || classe === '1ère Spécialité') ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
   $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
@@ -1178,7 +1182,7 @@ function renderSeq(allDocs, q) {
     <div class="seq" id="seq-${e.n}">
       <span class="seq-n">S${e.lab || e.n}</span>
       <span class="seq-t">${esc(e.nom)}</span>
-      <span class="seq-chips">${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${(e.act || []).map(d => chip(d, 'exo', 'Activités')).join('')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
+      <span class="seq-chips">${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${(e.act || []).map(d => chip(d, 'exo', /probl/i.test(d.title) ? 'Problèmes' : /activit/i.test(d.title) ? 'Activités' : 'Autre')).join('')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
     </div>`).join('') : `<div class="empty"><p>Aucune séquence ne correspond à cette recherche.</p></div>`;
   verifierDocs(allDocs);
 }
