@@ -1093,11 +1093,11 @@ async function getDocsForClasse(classe) {
 // ============================================================
 const NIVEAUX = { 'cl-t': 'Terminale', 'cl-p': 'Première', 'cl-s': 'Seconde' };
 const TYPES = { 'Cours': 'Cours', 'Exercices': 'Exercices', 'Évaluation': 'DST', 'Annales': 'Annale', 'Autres': 'Autre', 'Révision': 'Révision' };
-const RE_SEQ = /^S(\d+)\s*[-–—]\s*(.+)$/;
+const RE_SEQ = /^S(\d+)([A-Z]?)\s*[-–—]\s*(.+)$/;
 function fichierDe(d) { try { return decodeURIComponent(String(d.downloadUrl || '').split('?')[0].split('/').pop()); } catch (e) { return ''; } }
 function estCorrige(d) { return /corrig/i.test(fichierDe(d) + ' ' + d.title); }
 function nomBase(d) { return fichierDe(d).replace(/\.[a-z0-9]+$/i, '').replace(/[-_ ]*corrig[ée]e?s?/i, '').toLowerCase(); }
-function seqDe(d) { const m = RE_SEQ.exec(d.title || ''); return m ? { n: +m[1], nom: m[2].replace(/^Fiche d['’]exercices\s+/i, '') } : null; }
+function seqDe(d) { const m = RE_SEQ.exec(d.title || ''); return m ? { n: +m[1] + (m[2] ? (m[2].charCodeAt(0) - 64) / 10 : 0), lab: m[1] + m[2], nom: m[3].replace(/^Fiche d['’]exercices\s+/i, '') } : null; }
 function aDesSequences(docs) { return docs.filter(d => d.catBase === 'Cours' && !estCorrige(d) && seqDe(d)).length >= 3; }
 function corriges(docs) {            // associe chaque sujet à son corrigé (même nom de fichier)
   const sujets = {}, assoc = {}, pris = new Set();
@@ -1112,7 +1112,7 @@ function listeSequences(docs) {
   const { assoc } = corriges(docs), map = new Map();
   docs.forEach(d => {
     const q = seqDe(d); if (!q) return;
-    const e = map.get(q.n) || (map.set(q.n, { n: q.n, nom: '', cours: null, exo: null, cor: [] }), map.get(q.n));
+    const e = map.get(q.n) || (map.set(q.n, { n: q.n, lab: q.lab, nom: '', cours: null, exo: null, cor: [] }), map.get(q.n));
     if (estCorrige(d)) { if (!assoc || !Object.values(assoc).flat().includes(d)) e.cor.push(d); return; }
     if (d.catBase === 'Cours') { e.cours = d; e.nom = q.nom; }
     else if (d.catBase === 'Exercices') { e.exo = d; if (!e.nom) e.nom = q.nom; }
@@ -1123,6 +1123,7 @@ function listeSequences(docs) {
 }
 // ---- Ressources à droite de la page de classe (liens officiels, WIMS, révision) ----
 const LIEN_BO = {
+  'Seconde GT': ['Programme de seconde (BO)', 'https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602914A'],
   '1ère Spécialité': ['Programme de spécialité (BO)', 'https://www.education.gouv.fr/bo/2026/Hebdo14/MENE2602917A'],
   'Tle Spécialité': ['Programme de spécialité (BO)', 'https://cache.media.education.gouv.fr/file/SPE8_MENJ_25_7_2019/90/7/spe246_annexe_1158907.pdf'],
 };
@@ -1138,6 +1139,7 @@ const LIENS_REVISION = [
 function renderAside(classe) {
   const lien = (t, u) => `<a class="aside-lien" href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><svg class="ico"><use href="#i-externe"/></svg></a>`;
   let off = (LIEN_BO[classe] ? [LIEN_BO[classe]] : []).concat(LIENS_OFFICIELS);
+  if (classe === 'Seconde GT') off = off.filter(x => !/Épreuves terminales/.test(x[0]));
   if (classe === '1ère Spécialité') off = off.map(x => /Épreuves terminales/.test(x[0]) ? ['Épreuve anticipée de maths (BO)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N'] : x);
   const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
   const bac = (classe === 'Tle Spécialité' || classe === '1ère Spécialité') ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
@@ -1164,7 +1166,7 @@ function aller(n) {
 }
 function renderSeq(allDocs, q) {
   let seqs = listeSequences(allDocs);
-  if (q) seqs = seqs.filter(e => (e.nom + ' s' + e.n).toLowerCase().includes(q));
+  if (q) seqs = seqs.filter(e => (e.nom + ' s' + (e.lab || e.n)).toLowerCase().includes(q));
   $('docsTitle').textContent = 'Programme';
   const fr = $('frise');
   fr.style.display = seqs.length ? 'flex' : 'none';
@@ -1174,7 +1176,7 @@ function renderSeq(allDocs, q) {
     : `<button type="button" class="chip ${cls}" data-id="${esc(d.id)}" onclick="dlDoc(this.dataset.id)">${lib}</button>`;
   $('docsList').innerHTML = seqs.length ? seqs.map(e => `
     <div class="seq" id="seq-${e.n}">
-      <span class="seq-n">S${e.n}</span>
+      <span class="seq-n">S${e.lab || e.n}</span>
       <span class="seq-t">${esc(e.nom)}</span>
       <span class="seq-chips">${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${(e.act || []).map(d => chip(d, 'exo', 'Activités')).join('')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
     </div>`).join('') : `<div class="empty"><p>Aucune séquence ne correspond à cette recherche.</p></div>`;
