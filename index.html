@@ -746,6 +746,7 @@
     <button class="cat-tab" data-cat="Séquences" style="display:none;">Séquences</button>
     <button class="cat-tab active" data-cat="Cours">Cours</button>
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
+    <button class="cat-tab" data-cat="WIMS" id="wimsTab" style="display:none;">WIMS</button>
     <button class="cat-tab" data-cat="Évaluation">DST</button>
     <button class="cat-tab" data-cat="Annales">Annales</button>
     <button class="cat-tab res-tab" data-cat="Ressources">Ressources</button>
@@ -942,7 +943,17 @@ const WIMS_LINKS = {
 function updateWimsBtn(classe) {
   const btn  = $('wimsBtn');
   const link = $('wimsLink');
-  if (WIMS_LINKS[classe] && catActive === 'Exercices') {
+  const tab = $('wimsTab');
+  if (tab) tab.style.display = WIMS_LINKS[classe] ? '' : 'none';
+  if (catActive === 'WIMS' && !WIMS_LINKS[classe]) {
+    catActive = 'Cours';
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'Cours'));
+  }
+  const modeWims = catActive === 'WIMS' && !!WIMS_LINKS[classe];
+  const sb = $('searchInput'), bx = document.querySelector('#view-docs .docs-box');
+  if (sb) sb.style.display = modeWims ? 'none' : '';
+  if (bx) bx.style.display = modeWims ? 'none' : '';
+  if (modeWims) {
     link.href = WIMS_LINKS[classe];
     btn.style.display = 'block';
   } else {
