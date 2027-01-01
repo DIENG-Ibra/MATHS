@@ -1160,10 +1160,10 @@ function renderAside(classe) {
   if (classe === 'Tle STMG') off = off.filter(x => !/Épreuves terminales/.test(x[0]));
   if (classe === '1ère Spécialité' || classe === '1ère Spécifique') off = off.map(x => /Épreuves terminales/.test(x[0]) ? ['Épreuve anticipée de maths (BO)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N'] : x);
   const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
-  const bac = (classe === 'Tle Spécialité' || classe === '1ère Spécialité') ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
+  const bac = (classe === 'Tle Spécialité' || /^1ère/.test(classe)) ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
   $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
     ${bac}
-    <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div>
+    <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}${bac ? '' : lien('APMEP', 'https://www.apmep.fr')}</div>
     <div class="aside-grp"><div class="aside-lab">Sites officiels</div>${off.map(x => lien(x[0], x[1])).join('')}</div></div>`;
 }
 
