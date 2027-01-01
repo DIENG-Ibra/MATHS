@@ -607,7 +607,14 @@
       .modal-overlay { padding: 0; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  </style>
+  /* Onglets et recherche : arrondis et bleus comme les autres cadres */
+.cat-tabs { gap: 0.5rem; }
+@media (max-width: 600px) { .cat-tabs { gap: 0.3rem; } }
+.cat-tab { border: 1.5px solid var(--cc); border-radius: 999px; margin: 0; color: var(--cc); background: var(--panel); }
+.cat-tab:hover { background: var(--tint); color: var(--cc); }
+.cat-tab.active { background: var(--cc); border-color: var(--cc); color: var(--on-cc); }
+.search-input { border: 1.5px solid var(--cc); border-radius: 14px; }
+</style>
 </head>
 <body>
 
