@@ -626,11 +626,11 @@
 .screen-hero .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* Thèmes sous la recherche (dans le bandeau) + bandeau de classe réduit */
-  .screen-hero .themes { margin: 0 auto; max-width: 760px; gap: 0.4rem; }
+  .screen-hero .themes { margin: 0 auto; width: 100%; max-width: 960px; gap: 0.35rem; flex-wrap: nowrap; white-space: nowrap; }
   .screen-hero .themes-lab { color: #fff; }
   .screen-hero .theme-chip { font-size: 0.85rem; padding: 0.22rem 0.75rem; }
   #screen-main > header { height: 110px !important; }
-  @media (max-width: 720px) { .screen-hero .themes { gap: 0.3rem; } .screen-hero .theme-chip { font-size: 0.78rem; padding: 0.15rem 0.6rem; } .screen-hero .themes-lab { display: none; } }
+  @media (max-width: 720px) { .screen-hero .themes { flex-wrap: wrap; white-space: normal; gap: 0.3rem; } .screen-hero .theme-chip { font-size: 0.78rem; padding: 0.15rem 0.6rem; } .screen-hero .themes-lab { display: none; } }
 </style>
 </head>
 <body>
