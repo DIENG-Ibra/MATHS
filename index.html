@@ -4,7 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#1d4f9c"/>
-  <title>M. Dieng — Mathématiques · Lycée Paul Ricoeur</title>
+  <meta name="description" content="Cours, exercices, DST et ressources de mathématiques de M. Dieng, Lycée Paul Ricoeur : Terminale, Première et Seconde.">
+<title>M. Dieng — Mathématiques · Lycée Paul Ricoeur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -636,6 +637,7 @@
 </style>
 </head>
 <body>
+<noscript><p style="padding:1rem;font-family:sans-serif">Ce site a besoin de JavaScript pour afficher les cours. Merci de l’activer dans votre navigateur.</p></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-lune" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
@@ -816,7 +818,8 @@
 // ============================================================
 let classeActive = null;
 let catActive    = 'Cours';
-let darkMode     = localStorage.getItem('dieng_theme') === 'dark';
+const LS = { getItem(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }, setItem(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }, removeItem(k) { try { window.localStorage.removeItem(k); } catch (e) {} } };
+let darkMode     = LS.getItem('dieng_theme') === 'dark';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -843,7 +846,7 @@ function applyTheme() {
     el.innerHTML = icone;
     el.setAttribute('aria-label', darkMode ? 'Passer en mode clair' : 'Passer en mode sombre');
   });
-  localStorage.setItem('dieng_theme', darkMode ? 'dark' : 'light');
+  LS.setItem('dieng_theme', darkMode ? 'dark' : 'light');
 }
 function toggleTheme() { darkMode = !darkMode; applyTheme(); }
 
@@ -863,12 +866,12 @@ function entrerClasse(classe) {
   if (!(history.state && history.state.classe)) history.pushState({ classe: 1 }, '');
   classeActive = classe;
   const sansAnnales = SANS_ANNALES.includes(classe);
-  catActive = localStorage.getItem('dieng_cat') || 'Cours';
+  catActive = LS.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
   const avecSeq = aDesSequences(DOCS_DROPBOX[classe] || []);
   if (avecSeq) { if (!['Évaluation', 'WIMS', 'Révision', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
   else if (catActive === 'Séquences') catActive = 'Cours';
-  localStorage.setItem('dieng_classe', classe);
+  LS.setItem('dieng_classe', classe);
   $('searchInput').value = '';
   $('screen-classe').style.display = 'none';
   $('screen-main').style.display   = 'block';
@@ -891,7 +894,7 @@ function entrerClasse(classe) {
 function retourAccueil() {
   if (history.state && history.state.classe && classeActive) { history.back(); return; }
   classeActive = null;
-  try { localStorage.removeItem('dieng_classe'); } catch (e) {}
+  try { LS.removeItem('dieng_classe'); } catch (e) {}
   $('screen-main').style.display   = 'none';
   $('screen-classe').style.display = 'flex';
 }
@@ -917,7 +920,7 @@ $('catTabs').addEventListener('click', e => {
   if (!tab) return;
   if (tab.dataset.cat === 'Ressources') { document.querySelector('.classe-layout').classList.add('res-on'); document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab)); return; }
   catActive = tab.dataset.cat;
-  localStorage.setItem('dieng_cat', catActive);
+  LS.setItem('dieng_cat', catActive);
   document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab));
   updateWimsBtn(classeActive);
   showTab();
@@ -1413,7 +1416,7 @@ $('homeResults').addEventListener('keydown', e => {
 });
 
 chargerListeAuto().then(() => {
-  const _savedClasse = localStorage.getItem('dieng_classe');
+  const _savedClasse = LS.getItem('dieng_classe');
   if (_savedClasse && DOCS_DROPBOX[_savedClasse] !== undefined) {
     entrerClasse(_savedClasse);
   }
