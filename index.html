@@ -631,6 +631,8 @@
   .screen-hero .theme-chip { font-size: 0.85rem; padding: 0.22rem 0.75rem; }
   #screen-main > header { height: 110px !important; }
   @media (max-width: 720px) { .screen-hero .themes { flex-wrap: wrap; white-space: normal; gap: 0.3rem; } .screen-hero .theme-chip { font-size: 0.78rem; padding: 0.15rem 0.6rem; } .screen-hero .themes-lab { display: none; } }
+
+  .seq-chips .chip-ph { flex: 0 0 6.3rem; }
 </style>
 </head>
 <body>
@@ -1190,7 +1192,7 @@ function renderSeq(allDocs, q) {
     <div class="seq" id="seq-${e.n}">
       <span class="seq-n">S${e.lab || e.n}</span>
       <span class="seq-t">${esc(e.nom)}</span>
-      <span class="seq-chips">${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${(e.act || []).map(d => chip(d, 'exo', /probl/i.test(d.title) ? 'Problèmes' : /activit/i.test(d.title) ? 'Activités' : 'Autre')).join('')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
+      <span class="seq-chips">${(e.act || []).map(d => chip(d, 'exo', /probl/i.test(d.title) ? 'Problèmes' : /activit/i.test(d.title) ? 'Activités' : 'Autre')).join('') || (seqs.some(x => (x.act || []).length) ? '<span class="chip-ph"></span>' : '')}${chip(e.cours, 'cours', 'Cours')}${chip(e.exo, 'exo', 'Exercices')}${e.cor.filter(c => !ABSENTS.has(c.downloadUrl)).map(c => chip(c, 'cor', 'Corrigé')).join('')}</span>
     </div>`).join('') : `<div class="empty"><p>Aucune séquence ne correspond à cette recherche.</p></div>`;
   verifierDocs(allDocs);
 }
