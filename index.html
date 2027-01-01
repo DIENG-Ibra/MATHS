@@ -476,6 +476,9 @@
     .cat-tab.res-tab { display: none; }
     @media (max-width: 900px) {
       .cat-tab.res-tab { display: inline-block; }
+      .classe-aside { display: none; }
+      .classe-layout.res-on .classe-aside { display: block; margin-top: 1rem; }
+      .classe-layout.res-on .classe-main > :not(.cat-tabs) { display: none !important; }
       .classe-layout { grid-template-columns: minmax(0, 1fr); padding: 0 1rem; }
       .classe-aside { position: static; margin: 0 0 2.5rem; }
       .classe-main #view-docs { padding-bottom: 1.8rem; }
@@ -865,6 +868,7 @@ function marquerOnglets() {
 }
 
 function showTab() {
+  document.querySelector('.classe-layout').classList.remove('res-on');
   $('view-docs').style.display = 'block';
   renderDocs();
 }
@@ -875,7 +879,7 @@ function showTab() {
 $('catTabs').addEventListener('click', e => {
   const tab = e.target.closest('.cat-tab');
   if (!tab) return;
-  if (tab.dataset.cat === 'Ressources') { $('classeAside').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (tab.dataset.cat === 'Ressources') { document.querySelector('.classe-layout').classList.add('res-on'); document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab)); return; }
   catActive = tab.dataset.cat;
   localStorage.setItem('dieng_cat', catActive);
   document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab));
