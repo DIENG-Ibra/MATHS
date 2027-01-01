@@ -873,7 +873,7 @@ function entrerClasse(classe) {
   $('screen-classe').style.display = 'none';
   $('screen-main').style.display   = 'block';
   $('screen-main').className       = COULEURS[classe] || 'cl-bleu';
-  $('headerClasse').textContent    = classe;
+  $('headerClasse').textContent = (classe === 'Tle Complémentaires') ? 'Maths complémentaires' : classe;
   document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === catActive));
   const tabAnnales = document.querySelector('.cat-tab[data-cat="Annales"]');
   if (tabAnnales) tabAnnales.style.display = sansAnnales ? 'none' : '';
