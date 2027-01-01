@@ -634,6 +634,11 @@
   @media (max-width: 720px) { .screen-hero .themes { flex-wrap: wrap; white-space: normal; gap: 0.3rem; } .screen-hero .theme-chip { font-size: 0.78rem; padding: 0.15rem 0.6rem; } .screen-hero .themes-lab { display: none; } }
 
   .seq-chips .chip-ph { flex: 0 0 6.3rem; }
+
+  /* Tablette : la photo du lycée remplit tout le cadre du bandeau */
+  @media (min-width: 721px) and (max-width: 1200px) {
+    #screen-classe::before { width: var(--bw); max-width: none; background-size: cover; background-position: center 35%; -webkit-mask-image: none; mask-image: none; }
+  }
 </style>
 </head>
 <body>
