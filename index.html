@@ -1103,17 +1103,16 @@ const LIENS_REVISION = [
   ['Maths et tiques', 'https://www.maths-et-tiques.fr'],
   ['Lumni lycée', 'https://www.lumni.fr/dossier/revisions-bac-mathematiques'],
   ['Annabac', 'https://www.annabac.com'],
-  ['APMEP : annales du bac', 'https://www.apmep.fr'],
 ];
 function renderAside(classe) {
   const lien = (t, u) => `<a class="aside-lien" href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(t)}</span><svg class="ico"><use href="#i-externe"/></svg></a>`;
   const off = (LIEN_BO[classe] ? [LIEN_BO[classe]] : []).concat(LIENS_OFFICIELS);
   const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
-  const bac = classe === 'Tle Spécialité' ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}</div>` : '';
+  const bac = classe === 'Tle Spécialité' ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
   $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
     ${bac}
-    <div class="aside-grp"><div class="aside-lab">Sites officiels</div>${off.map(x => lien(x[0], x[1])).join('')}</div>
-    <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div></div>`;
+    <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div>
+    <div class="aside-grp"><div class="aside-lab">Sites officiels</div>${off.map(x => lien(x[0], x[1])).join('')}</div></div>`;
 }
 
 function renderBand(classe) {
