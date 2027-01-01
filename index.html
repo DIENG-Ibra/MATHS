@@ -1233,13 +1233,20 @@ function iconSVG(ext) {
 // ============================================================
 //  LECTEUR PDF
 // ============================================================
+function chargerPDF(url) {
+  const old = $('pdfFrame'), f = old.cloneNode(false);
+  f.removeAttribute('src');
+  old.replaceWith(f);
+  if (url) f.contentWindow.location.replace(url);
+}
+
 async function dlDoc(id) {
   const allDocs = await getDocsForClasse(classeActive);
   const d = allDocs.find(x => String(x.id) === String(id));
   if (!d) return;
   if (d.previewUrl) {
     $('pdfTitle').textContent = d.title;
-    $('pdfFrame').src         = d.previewUrl;
+    chargerPDF(d.previewUrl);
     $('pdfDownloadBtn').href  = d.downloadUrl || d.previewUrl;
     $('pdfOverlay').classList.add('open');
     history.pushState({ classe: 1, pdf: 1 }, '');
@@ -1249,13 +1256,13 @@ async function dlDoc(id) {
 }
 
 window.addEventListener('popstate', () => {
-  if ($('pdfOverlay').classList.contains('open')) { $('pdfOverlay').classList.remove('open'); $('pdfFrame').src = ''; }
+  if ($('pdfOverlay').classList.contains('open')) { $('pdfOverlay').classList.remove('open'); chargerPDF(''); }
   else if (classeActive) retourAccueil();
 });
 function fermerPDF() {
   if (history.state && history.state.pdf) { history.back(); return; }
   $('pdfOverlay').classList.remove('open');
-  $('pdfFrame').src = '';
+  chargerPDF('');
 }
 $('pdfOverlay').addEventListener('click', function(e) { if (e.target === this) fermerPDF(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('pdfOverlay').classList.contains('open')) fermerPDF(); });
