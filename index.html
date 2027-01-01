@@ -746,11 +746,10 @@
     <button class="cat-tab" data-cat="Séquences" style="display:none;">Séquences</button>
     <button class="cat-tab active" data-cat="Cours">Cours</button>
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
-    <button class="cat-tab" data-cat="WIMS" id="wimsTab" style="display:none;">WIMS</button>
     <button class="cat-tab" data-cat="Évaluation">DST</button>
+    <button class="cat-tab" data-cat="WIMS" id="wimsTab" style="display:none;">WIMS</button>
     <button class="cat-tab" data-cat="Annales">Annales</button>
     <button class="cat-tab res-tab" data-cat="Ressources">Ressources</button>
-    <button class="cat-tab" data-cat="Autres">Autres</button>
   </div>
 
   <div id="view-docs">
@@ -840,7 +839,7 @@ function entrerClasse(classe) {
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
   const avecSeq = aDesSequences(DOCS_DROPBOX[classe] || []);
-  if (avecSeq) { if (!['Évaluation', 'Annales', 'Autres', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
+  if (avecSeq) { if (!['Évaluation', 'Annales', 'WIMS', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
   else if (catActive === 'Séquences') catActive = 'Cours';
   localStorage.setItem('dieng_classe', classe);
   $('searchInput').value = '';
@@ -945,6 +944,7 @@ function updateWimsBtn(classe) {
   const link = $('wimsLink');
   const tab = $('wimsTab');
   if (tab) tab.style.display = WIMS_LINKS[classe] ? '' : 'none';
+  if (catActive === 'Autres') catActive = 'Cours';
   if (catActive === 'WIMS' && !WIMS_LINKS[classe]) {
     catActive = 'Cours';
     document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'Cours'));
@@ -1114,7 +1114,6 @@ function renderAside(classe) {
   $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
     ${bac}
     <div class="aside-grp"><div class="aside-lab">Sites officiels</div>${off.map(x => lien(x[0], x[1])).join('')}</div>
-    ${wims}
     <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div></div>`;
 }
 
