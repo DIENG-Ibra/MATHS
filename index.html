@@ -1421,6 +1421,20 @@ chargerListeAuto().then(() => {
     entrerClasse(_savedClasse);
   }
 });
+
+// Tablette : un seul appui suffit (évite le double appui dû au survol sur iPad/iPhone)
+(function () {
+  let bouge = false;
+  document.addEventListener('touchstart', () => { bouge = false; }, { passive: true });
+  document.addEventListener('touchmove', () => { bouge = true; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (bouge || !e.cancelable || !e.target.closest) return;
+    const b = e.target.closest('.classe-card, .back-btn');
+    if (!b) return;
+    e.preventDefault();
+    b.click();
+  }, { passive: false });
+})();
 </script>
 </body>
 </html>
