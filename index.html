@@ -962,8 +962,12 @@ function renderAnnonces(classe) {
 //  LIENS WIMS (onglet Exercices)
 // ============================================================
 const WIMS_LINKS = {
-  'Tle Spécialité': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authsupervisor&class=2449268',
-  // Ajoutez les autres classes ici quand vous aurez leurs liens
+  'Tle Spécialité': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=2449268',
+  'Tle Complémentaires': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=8619454',
+  '1ère Spécialité': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=6714623',
+  'Seconde GT': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=2567903',
+  '1ère Spécifique': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=7180951',
+  'Tle STMG': 'https://euler-ressources.ac-versailles.fr/wims/wims.cgi?module=adm/class/classes&lang=fr&type=authparticipant&subclass=yes&class=3935219'
 };
 
 function updateWimsBtn(classe) {
