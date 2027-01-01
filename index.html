@@ -624,6 +624,13 @@
 .niveau-col .classe-card { min-height: 3rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
 /* Accueil : titre masqué visuellement (gardé pour l'accessibilité) */
 .screen-hero .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Thèmes sous la recherche (dans le bandeau) + bandeau de classe réduit */
+  .screen-hero .themes { margin: 0 auto; max-width: 760px; gap: 0.4rem; }
+  .screen-hero .themes-lab { color: #fff; }
+  .screen-hero .theme-chip { font-size: 0.85rem; padding: 0.22rem 0.75rem; }
+  #screen-main > header { height: 110px !important; }
+  @media (max-width: 720px) { .screen-hero .themes { gap: 0.3rem; } .screen-hero .theme-chip { font-size: 0.78rem; padding: 0.15rem 0.6rem; } .screen-hero .themes-lab { display: none; } }
 </style>
 </head>
 <body>
@@ -656,9 +663,6 @@
       <input id="homeSearch" type="search" placeholder="Rechercher un document…" autocomplete="off" aria-label="Rechercher un document" oninput="rechercheAccueil()" onfocus="rechercheAccueil()">
       <div class="home-results" id="homeResults"></div>
     </div>
-  </div>
-
-  <div class="classe-grid-wrap">
     <div class="themes" role="group" aria-label="Rechercher par thème">
       <span class="themes-lab">Par thème :</span>
       <button type="button" class="theme-chip" onclick="chercherTheme('suite')">Suites</button>
@@ -670,6 +674,10 @@
       <button type="button" class="theme-chip" onclick="chercherTheme('statistique')">Statistiques</button>
       <button type="button" class="theme-chip" onclick="chercherTheme('vecteur')">Vecteurs</button>
     </div>
+  </div>
+
+  <div class="classe-grid-wrap">
+    
 
     <div class="classe-grid">
 
