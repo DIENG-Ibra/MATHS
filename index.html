@@ -470,6 +470,12 @@
     .aside-lien:hover { color: var(--cc); text-decoration: underline; text-underline-offset: 3px; }
     .aside-lien .ico { width: 0.95rem; height: 0.95rem; color: var(--soft); }
     .doc-count { display: none; }
+    @media (max-width: 720px) {
+      #screen-main > header { margin: 0.8rem 0.8rem 0; height: 112px; border-radius: 14px; }
+      #screen-main .back-btn { top: 0.5rem; left: 0.6rem; font-size: 0.82rem; padding: 0.25rem 0.7rem 0.25rem 0.45rem; }
+      #screen-main #themeMain { top: 0.5rem; right: 0.6rem; width: 2.1rem; height: 2.1rem; }
+      #screen-main .header-classe { bottom: 0.55rem; font-size: 1.55rem; }
+    }
     @media (min-width: 721px) {
       #screen-main { background: linear-gradient(to right, var(--side) calc(50% - 522px), var(--wrap) calc(50% - 522px), var(--wrap) calc(50% + 522px), var(--side) calc(50% + 522px)); min-height: 100vh; }
       #screen-main > header { width: min(980px, 100% - 2rem); margin: 1.6rem auto 0; height: 200px; }
