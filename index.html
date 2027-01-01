@@ -1185,7 +1185,7 @@ function aller(n) {
 function renderSeq(allDocs, q) {
   let seqs = listeSequences(allDocs);
   if (q) seqs = seqs.filter(e => (e.nom + ' s' + (e.lab || e.n)).toLowerCase().includes(q));
-  $('docsTitle').textContent = 'Programme';
+  $('docsTitle').textContent = 'Documents';
   const fr = $('frise');
   fr.style.display = seqs.length ? 'flex' : 'none';
   fr.innerHTML = seqs.map(e => `<button type="button" class="${e.cours && !ABSENTS.has(e.cours.downloadUrl) ? '' : 'off'}" title="${esc(e.nom)}" onclick="aller(${e.n})">S${e.n}</button>`).join('');
