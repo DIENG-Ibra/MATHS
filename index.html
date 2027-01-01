@@ -473,7 +473,9 @@
       #screen-main { background: linear-gradient(to right, var(--side) calc(50% - 522px), var(--wrap) calc(50% - 522px), var(--wrap) calc(50% + 522px), var(--side) calc(50% + 522px)); min-height: 100vh; }
       #screen-main > header { width: min(980px, 100% - 2rem); margin: 1.6rem auto 0; height: 200px; }
     }
+    .cat-tab.res-tab { display: none; }
     @media (max-width: 900px) {
+      .cat-tab.res-tab { display: inline-block; }
       .classe-layout { grid-template-columns: minmax(0, 1fr); padding: 0 1rem; }
       .classe-aside { position: static; margin: 0 0 2.5rem; }
       .classe-main #view-docs { padding-bottom: 1.8rem; }
@@ -736,6 +738,7 @@
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
     <button class="cat-tab" data-cat="Évaluation">DST</button>
     <button class="cat-tab" data-cat="Annales">Annales</button>
+    <button class="cat-tab res-tab" data-cat="Ressources">Ressources</button>
     <button class="cat-tab" data-cat="Autres">Autres</button>
   </div>
 
@@ -872,6 +875,7 @@ function showTab() {
 $('catTabs').addEventListener('click', e => {
   const tab = e.target.closest('.cat-tab');
   if (!tab) return;
+  if (tab.dataset.cat === 'Ressources') { $('classeAside').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   catActive = tab.dataset.cat;
   localStorage.setItem('dieng_cat', catActive);
   document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t === tab));
