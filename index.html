@@ -765,6 +765,7 @@
     <button class="cat-tab" data-cat="Exercices">Exercices</button>
     <button class="cat-tab" data-cat="Évaluation">DST</button>
     <button class="cat-tab" data-cat="WIMS" id="wimsTab" style="display:none;">WIMS</button>
+    <button class="cat-tab" data-cat="Révision" id="revTab" style="display:none;">Révision</button>
     <button class="cat-tab res-tab" data-cat="Ressources">Ressources</button>
   </div>
 
@@ -855,7 +856,7 @@ function entrerClasse(classe) {
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
   if (catActive === 'Annales' && sansAnnales) catActive = 'Cours';
   const avecSeq = aDesSequences(DOCS_DROPBOX[classe] || []);
-  if (avecSeq) { if (!['Évaluation', 'WIMS', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
+  if (avecSeq) { if (!['Évaluation', 'WIMS', 'Révision', 'Séquences'].includes(catActive)) catActive = 'Séquences'; }
   else if (catActive === 'Séquences') catActive = 'Cours';
   localStorage.setItem('dieng_classe', classe);
   $('searchInput').value = '';
@@ -961,6 +962,13 @@ function updateWimsBtn(classe) {
   getDocsForClasse(classe).then(ds => {
     const t = document.querySelector('.cat-tab[data-cat="Évaluation"]');
     if (t) t.style.display = ds.some(d => d.cat === 'Évaluation') ? '' : 'none';
+    const rv = $('revTab'), aRev = ds.some(d => d.cat === 'Révision');
+    if (rv) rv.style.display = aRev ? '' : 'none';
+    if (catActive === 'Révision' && !aRev) {
+      catActive = 'Cours';
+      document.querySelectorAll('.cat-tab').forEach(x => x.classList.toggle('active', x.dataset.cat === 'Cours'));
+      showTab();
+    }
   });
   const tab = $('wimsTab');
   if (tab) tab.style.display = WIMS_LINKS[classe] ? '' : 'none';
@@ -1084,7 +1092,7 @@ async function getDocsForClasse(classe) {
 //  SÉQUENCES, CORRIGÉS ET BANDEAU DE CLASSE
 // ============================================================
 const NIVEAUX = { 'cl-t': 'Terminale', 'cl-p': 'Première', 'cl-s': 'Seconde' };
-const TYPES = { 'Cours': 'Cours', 'Exercices': 'Exercices', 'Évaluation': 'DST', 'Annales': 'Annale', 'Autres': 'Autre' };
+const TYPES = { 'Cours': 'Cours', 'Exercices': 'Exercices', 'Évaluation': 'DST', 'Annales': 'Annale', 'Autres': 'Autre', 'Révision': 'Révision' };
 const RE_SEQ = /^S(\d+)\s*[-–—]\s*(.+)$/;
 function fichierDe(d) { try { return decodeURIComponent(String(d.downloadUrl || '').split('?')[0].split('/').pop()); } catch (e) { return ''; } }
 function estCorrige(d) { return /corrig/i.test(fichierDe(d) + ' ' + d.title); }
@@ -1132,7 +1140,7 @@ function renderAside(classe) {
   let off = (LIEN_BO[classe] ? [LIEN_BO[classe]] : []).concat(LIENS_OFFICIELS);
   if (classe === '1ère Spécialité') off = off.map(x => /Épreuves terminales/.test(x[0]) ? ['Épreuve anticipée de maths (BO)', 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N'] : x);
   const wims = WIMS_LINKS[classe] ? `<div class="aside-grp"><div class="aside-lab">S’exercer</div>${lien('Exercices WIMS', WIMS_LINKS[classe])}</div>` : '';
-  const bac = classe === 'Tle Spécialité' ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
+  const bac = (classe === 'Tle Spécialité' || classe === '1ère Spécialité') ? `<div class="aside-grp"><div class="aside-lab">Sujets de bac</div>${lien('Mathaléa', 'https://coopmaths.fr/alea/')}${lien('annales2maths', 'https://www.annales2maths.com/sujets-et-corrections-de-bac-specialite-mathematiques/')}${lien('APMEP : annales du bac', 'https://www.apmep.fr')}</div>` : '';
   $('classeAside').innerHTML = `<div class="docs-box"><div class="docs-header"><h2 class="docs-title">Ressources</h2></div>
     ${bac}
     <div class="aside-grp"><div class="aside-lab">Réviser</div>${LIENS_REVISION.map(x => lien(x[0], x[1])).join('')}</div>
@@ -1192,7 +1200,7 @@ async function renderDocs() {
     return true;
   });
 
-  const TITRES = { 'Cours': 'Cours', 'Exercices': 'Fiches d’exercices', 'Évaluation': 'DST', 'Annales': 'Annales du bac', 'Autres': 'Documents' };
+  const TITRES = { 'Cours': 'Cours', 'Exercices': 'Fiches d’exercices', 'Évaluation': 'DST', 'Annales': 'Annales du bac', 'Autres': 'Documents', 'Révision': 'Révision' };
   const catName = catActive === 'all' ? 'Tous les documents' : (TITRES[catActive] || catActive);
   $('docsTitle').textContent = catName;
   const nbDispo = filtered.filter(d => !ABSENTS.has(d.downloadUrl)).length;
