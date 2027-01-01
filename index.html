@@ -833,6 +833,7 @@ function toggleNiveau(btn) {
 }
 
 function entrerClasse(classe) {
+  if (!(history.state && history.state.classe)) history.pushState({ classe: 1 }, '');
   classeActive = classe;
   const sansAnnales = SANS_ANNALES.includes(classe);
   catActive = localStorage.getItem('dieng_cat') || 'Cours';
@@ -861,6 +862,7 @@ function entrerClasse(classe) {
 }
 
 function retourAccueil() {
+  if (history.state && history.state.classe && classeActive) { history.back(); return; }
   classeActive = null;
   try { localStorage.removeItem('dieng_classe'); } catch (e) {}
   $('screen-main').style.display   = 'none';
@@ -1238,12 +1240,18 @@ async function dlDoc(id) {
     $('pdfFrame').src         = d.previewUrl;
     $('pdfDownloadBtn').href  = d.downloadUrl || d.previewUrl;
     $('pdfOverlay').classList.add('open');
+    history.pushState({ classe: 1, pdf: 1 }, '');
   } else {
     toast('Ce document n\'est pas encore disponible.', 'err');
   }
 }
 
+window.addEventListener('popstate', () => {
+  if ($('pdfOverlay').classList.contains('open')) { $('pdfOverlay').classList.remove('open'); $('pdfFrame').src = ''; }
+  else if (classeActive) retourAccueil();
+});
 function fermerPDF() {
+  if (history.state && history.state.pdf) { history.back(); return; }
   $('pdfOverlay').classList.remove('open');
   $('pdfFrame').src = '';
 }
